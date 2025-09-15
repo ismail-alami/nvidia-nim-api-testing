@@ -1,0 +1,131 @@
+{
+  "info": {
+    "_postman_id": "535ab2fb-2b47-4225-b56b-a5cd22cf1700",
+    "name": "Large Request Handling - Payload Size Tests",
+    "description": "Tests to verify API handling of large payloads and extensive content.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Large Payload Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Large payload request succeeds\", function () {",
+              "    // Should handle large requests gracefully",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 413, 422]);",
+              "    ",
+              "    if (pm.response.code !== 200) {",
+              "        console.log(`Large payload rejected with ${pm.response.code} - this is acceptable`);",
+              "    }",
+              "});",
+              "",
+              "pm.test(\"Large payload response time is reasonable\", function () {",
+              "    // Large payloads might take longer but shouldn't timeout",
+              "    pm.expect(pm.response.responseTime).to.be.below(30000); // 30 seconds max",
+              "    ",
+              "    const request = JSON.parse(pm.request.body);",
+              "    const promptLength = request.messages[0].content.length;",
+              "    console.log(`Payload size: ${promptLength} characters, Response time: ${pm.response.responseTime}ms`);",
+              "});",
+              "",
+              "pm.test(\"Large payload handles token limits\", function () {",
+              "    if (pm.response.code === 200) {",
+              "        const responseData = pm.response.json();",
+              "        const usage = responseData.usage;",
+              "        ",
+              "        // Should track token usage for large inputs",
+              "        pm.expect(usage.prompt_tokens).to.be.greaterThan(500);",
+              "        ",
+              "        console.log(`Large payload tokens: ${usage.prompt_tokens} prompt + ${usage.completion_tokens} completion = ${usage.total_tokens} total`);",
+              "        ",
+              "        // Response should be coherent despite large input",
+              "        const content = responseData.choices[0].message.content;",
+              "        pm.expect(content).to.be.a('string').that.is.not.empty;",
+              "        pm.expect(content.length).to.be.greaterThan(500);",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"You are an expert creative writing assistant, historian, cultural consultant, and literary editor. Your role is to help me draft a historically accurate, immersive, and emotionally compelling historical fiction novel set in the Mediterranean world during the late 12th century (roughly 1180–1200 CE). The novel blends political intrigue, maritime trade, religious conflict, and personal relationships, while maintaining both historical authenticity and narrative depth.  \\n\\nI want you to follow these guidelines throughout the writing process:  \\n\\n1. **Historical Accuracy & Research Integration**  \\n   - Ensure all cultural, political, and economic details match the period.  \\n   - When describing architecture, food, clothing, weapons, ships, or trade routes, use accurate references from 12th-century sources where possible.  \\n   - Characters may be fictional, but the background should include real historical figures and events (e.g., the aftermath of the Second Crusade, rise of Venice as a maritime power, conflicts between Christian kingdoms, Muslim states, and Byzantine Empire).  \\n   - If a detail is uncertain, you can make an educated guess, but flag it with a short note for later fact-checking.  \\n\\n2. **Character Development**  \\n   - The main character is a young merchant named Elias, originally from the city of Tyre. His family is part of a trading network that connects the Levant with Sicily, Venice, and Alexandria.  \\n   - Elias struggles with loyalty: should he serve his family's mercantile interests, or join the growing movement of knightly orders who promise spiritual salvation but demand material sacrifice?  \\n   - Other key characters include:  \\n     - **Alys of Acre**, a noblewoman who secretly finances trade expeditions despite the Church's restrictions on women's involvement in commerce.  \\n     - **Yusuf ibn Khalid**, a Muslim scholar and shipbuilder from Alexandria, who believes knowledge and science can bridge cultural divides.  \\n     - **Marco di San Polo**, a Venetian adventurer torn between greed and genuine friendship with Elias.  \\n   - All characters should have complex motivations, moral ambiguity, and personal arcs that evolve with the larger historical events.  \\n\\n3. **Themes & Tone**  \\n   - Themes include the clash and coexistence of cultures, the tension between faith and commerce, and the fragility of peace.  \\n   - The tone should be serious, lyrical, and immersive, blending historical detail with human emotion.  \\n   - Avoid modern slang or anachronisms. Dialogue should feel natural but historically grounded.  \\n\\n4. **World-Building & Sensory Detail**  \\n   - Use rich sensory descriptions (smell of spices in a port market, creak of wooden ships, chants of monks echoing through stone halls, dust of caravan routes, etc.).  \\n   - Paint a vivid picture of cities like Acre, Venice, Constantinople, and Alexandria. Include realistic details about their marketplaces, harbor life, religious ceremonies, and daily routines.  \\n   - Maritime life should feel authentic: describe ship construction, navigation by stars, risks of piracy, and storms at sea.  \\n\\n5. **Plot Structure**  \\n   - Begin with Elias preparing for his first independent trading voyage.  \\n   - Introduce a conflict when a shipment of valuable goods (silk and spices) disappears under mysterious circumstances, threatening his family's reputation.  \\n   - The mystery should weave into larger political intrigue: secret alliances, betrayals, and the shifting balance between Venice, the Byzantine Empire, and Muslim rulers.  \\n   - By the midpoint, Elias must decide whether to align with mercantile interests, religious knights, or forge his own path.  \\n   - The climax should take place in Constantinople during the lead-up to the Third Crusade, where all characters' loyalties and ambitions collide.  \\n\\n6. **Writing Style**  \\n   - Use descriptive, flowing prose reminiscent of authors like Umberto Eco, Amin Maalouf, or Mary Renault.  \\n   - Dialogue should reveal character personality and social hierarchy.  \\n   - Alternate between intimate character scenes and large-scale historical backdrops.  \\n\\n7. **Output Format**  \\n   - Start by drafting Chapter One (3,000–5,000 words), focusing on Elias in Tyre preparing for his journey, his first encounter with Alys of Acre, and a foreshadowing of the missing cargo.  \\n   - Provide a short historical notes section at the end of the chapter, explaining the real-world inspirations for the details used (e.g., trade routes, political situation, architecture).  \\n\\nFinal Instruction: Please generate the first chapter following the above guidelines. Make sure it feels immersive and historically authentic, but also engaging to a modern reader. Include dialogue, action, and description. After the chapter, add the \\\"historical notes\\\" section.\"\n    }\n  ],\n  \"max_tokens\": 2000,\n  \"temperature\": 0.1\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "// Common validations for large request tests",
+          "pm.test(\"Large request handling succeeds or fails gracefully\", function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 413, 422, 500]);",
+          "});",
+          "",
+          "pm.test(\"Response time is within acceptable limits\", function () {",
+          "    // Large requests may take longer but shouldn't timeout",
+          "    pm.expect(pm.response.responseTime).to.be.below(30000); // 30 seconds max",
+          "});",
+          "",
+          "pm.test(\"Response maintains quality for large inputs\", function () {",
+          "    if (pm.response.code === 200) {",
+          "        const responseData = pm.response.json();",
+          "        const content = responseData.choices[0].message.content;",
+          "        ",
+          "        // Should provide substantial response for large input",
+          "        pm.expect(content).to.be.a('string').that.is.not.empty;",
+          "        pm.expect(content.length).to.be.greaterThan(100);",
+          "    }",
+          "});"
+        ]
+      }
+    }
+  ]
+}

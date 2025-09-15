@@ -1,0 +1,309 @@
+{
+  "info": {
+    "_postman_id": "f5c70b05-2380-4499-afcd-be6fde5767eb",
+    "name": "Invalid Inputs - Error Handling Tests",
+    "description": "Tests to verify proper error handling for invalid inputs, malformed requests, and edge cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Invalid Role in Messages",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Invalid role returns appropriate error\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});",
+              "",
+              "pm.test(\"Error response has proper structure\", function () {",
+              "    const responseText = pm.response.text();",
+              "    pm.expect(responseText).to.be.a('string').that.is.not.empty;",
+              "    ",
+              "    // Check that the error mentions role-related issue",
+              "    pm.expect(responseText.toLowerCase()).to.match(/(role|invalid|message)/);",
+              "    ",
+              "    console.log(`Invalid role error: ${responseText}`);",
+              "});",
+              "",
+              "pm.test(\"Error response time is reasonable\", function () {",
+              "    // Error responses should be fast",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"invalid\", \"content\": \"Hello\"}],\n      \"max_tokens\": 100\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Empty Messages Array",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Empty messages array returns appropriate error\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});",
+              "",
+              "pm.test(\"Error response mentions messages requirement\", function () {",
+              "    const responseText = pm.response.text();",
+              "    pm.expect(responseText).to.be.a('string').that.is.not.empty;",
+              "    ",
+              "    // Check that the error mentions messages requirement",
+              "    pm.expect(responseText.toLowerCase()).to.match(/(message|empty|required)/);",
+              "    ",
+              "    console.log(`Empty messages error: ${responseText}`);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [],\n      \"max_tokens\": 100\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Missing Content in Message",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Missing content returns appropriate error\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});",
+              "",
+              "pm.test(\"Error response mentions content requirement\", function () {",
+              "    const responseText = pm.response.text();",
+              "    pm.expect(responseText).to.be.a('string').that.is.not.empty;",
+              "    ",
+              "    // Check that the error mentions content requirement",
+              "    pm.expect(responseText.toLowerCase()).to.match(/(content|required|missing)/);",
+              "    ",
+              "    console.log(`Missing content error: ${responseText}`);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\"}],\n      \"max_tokens\": 100\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Model Name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Invalid model returns appropriate error code\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 404, 422]);",
+              "});",
+              "",
+              "pm.test(\"Invalid model error has proper structure\", function () {",
+              "    const responseText = pm.response.text();",
+              "    pm.expect(responseText).to.be.a('string').that.is.not.empty;",
+              "    ",
+              "    // Check that the error mentions model-related issue",
+              "    pm.expect(responseText.toLowerCase()).to.match(/(model|not found|invalid|exist|index|input)/);",
+              "    ",
+              "    console.log(`Invalid model error: ${responseText}`);",
+              "});",
+              "",
+              "pm.test(\"Invalid model response time is reasonable\", function () {",
+              "    // Error responses should be fast",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"nonexistent/model\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n      \"max_tokens\": 100\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "// Common validations for invalid input tests",
+          "pm.test(\"Invalid input returns error status\", function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([400, 404, 422, 500]);",
+          "});",
+          "",
+          "pm.test(\"Error response time is reasonable\", function () {",
+          "    // Error responses should be fast",
+          "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+          "});",
+          "",
+          "pm.test(\"Error response has content\", function () {",
+          "    const responseText = pm.response.text();",
+          "    pm.expect(responseText).to.be.a('string').that.is.not.empty;",
+          "    ",
+          "    // Should not be empty or just whitespace",
+          "    pm.expect(responseText.trim().length).to.be.greaterThan(0);",
+          "});",
+          "",
+          "pm.test(\"Error response is informative\", function () {",
+          "    const responseText = pm.response.text().toLowerCase();",
+          "    ",
+          "    // Should contain some indication of what went wrong",
+          "    const errorIndicators = ['error', 'invalid', 'bad', 'failed', 'not found', 'required'];",
+          "    const hasErrorIndicator = errorIndicators.some(indicator => ",
+          "        responseText.includes(indicator)",
+          "    );",
+          "    ",
+          "    pm.expect(hasErrorIndicator).to.be.true;",
+          "});"
+        ]
+      }
+    }
+  ]
+}

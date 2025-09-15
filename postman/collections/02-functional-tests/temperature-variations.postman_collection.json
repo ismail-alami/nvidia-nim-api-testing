@@ -1,0 +1,278 @@
+{
+  "info": {
+    "_postman_id": "temp-var-001",
+    "name": "Temperature Variations - Response Diversity Tests",
+    "description": "Tests to verify that different temperature settings produce appropriately varied responses while maintaining quality.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Low Temperature (0.1) - Consistent Response",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Low temperature produces consistent response\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content;",
+              "    ",
+              "    // Store response data for comparison",
+              "    pm.environment.set(\"temp_01_response\", content);",
+              "    pm.environment.set(\"temp_01_length\", content.length.toString());",
+              "    pm.environment.set(\"temp_01_tokens\", responseData.usage.completion_tokens.toString());",
+              "    ",
+              "    // Log response characteristics",
+              "    const uniqueWords = [...new Set(content.toLowerCase().split(/\\s+/))].length;",
+              "    pm.environment.set(\"temp_01_unique_words\", uniqueWords.toString());",
+              "    ",
+              "    console.log(`Low temp (0.1): ${content.length} chars, ${uniqueWords} unique words`);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"Write a creative story about a time-traveling cat.\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 0.1\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Medium Temperature (0.5) - Balanced Response",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Medium temperature produces balanced response\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content;",
+              "    ",
+              "    pm.environment.set(\"temp_05_response\", content);",
+              "    pm.environment.set(\"temp_05_length\", content.length.toString());",
+              "    pm.environment.set(\"temp_05_tokens\", responseData.usage.completion_tokens.toString());",
+              "    ",
+              "    const uniqueWords = [...new Set(content.toLowerCase().split(/\\s+/))].length;",
+              "    pm.environment.set(\"temp_05_unique_words\", uniqueWords.toString());",
+              "    ",
+              "    console.log(`Medium temp (0.5): ${content.length} chars, ${uniqueWords} unique words`);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"Write a creative story about a time-traveling cat.\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 0.5\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "High Temperature (1.0) - Creative Response",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"High temperature produces creative response\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content;",
+              "    ",
+              "    pm.environment.set(\"temp_10_response\", content);",
+              "    pm.environment.set(\"temp_10_length\", content.length.toString());",
+              "    pm.environment.set(\"temp_10_tokens\", responseData.usage.completion_tokens.toString());",
+              "    ",
+              "    const uniqueWords = [...new Set(content.toLowerCase().split(/\\s+/))].length;",
+              "    pm.environment.set(\"temp_10_unique_words\", uniqueWords.toString());",
+              "    ",
+              "    console.log(`High temp (1.0): ${content.length} chars, ${uniqueWords} unique words`);",
+              "});",
+              "",
+              "pm.test(\"Temperature comparison analysis\", function () {",
+              "    const temp01Response = pm.environment.get(\"temp_01_response\");",
+              "    const temp05Response = pm.environment.get(\"temp_05_response\");",
+              "    const temp10Response = pm.environment.get(\"temp_10_response\");",
+              "    ",
+              "    if (temp01Response && temp05Response && temp10Response) {",
+              "        console.log(\"=== TEMPERATURE ANALYSIS ===\");",
+              "        ",
+              "        // Length comparison",
+              "        const lengths = [",
+              "            parseInt(pm.environment.get(\"temp_01_length\")),",
+              "            parseInt(pm.environment.get(\"temp_05_length\")),",
+              "            parseInt(pm.environment.get(\"temp_10_length\"))",
+              "        ];",
+              "        console.log(`Response lengths - 0.1: ${lengths[0]}, 0.5: ${lengths[1]}, 1.0: ${lengths[2]}`);",
+              "        ",
+              "        // Vocabulary diversity",
+              "        const uniqueWords = [",
+              "            parseInt(pm.environment.get(\"temp_01_unique_words\")),",
+              "            parseInt(pm.environment.get(\"temp_05_unique_words\")),",
+              "            parseInt(pm.environment.get(\"temp_10_unique_words\"))",
+              "        ];",
+              "        console.log(`Unique words - 0.1: ${uniqueWords[0]}, 0.5: ${uniqueWords[1]}, 1.0: ${uniqueWords[2]}`);",
+              "        ",
+              "        // Diversity ratio (unique words / total words)",
+              "        const diversityRatios = lengths.map((len, i) => ",
+              "            (uniqueWords[i] / (len / 5)).toFixed(3) // Rough words estimate",
+              "        );",
+              "        console.log(`Vocabulary diversity - 0.1: ${diversityRatios[0]}, 0.5: ${diversityRatios[1]}, 1.0: ${diversityRatios[2]}`);",
+              "        ",
+              "        // Responses should be different",
+              "        pm.expect(temp01Response).to.not.equal(temp05Response);",
+              "        pm.expect(temp01Response).to.not.equal(temp10Response);",
+              "        pm.expect(temp05Response).to.not.equal(temp10Response);",
+              "        ",
+              "        console.log(\"✓ All temperature responses are unique\");",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"Write a creative story about a time-traveling cat.\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 1.0\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "// Common validations for temperature tests",
+          "pm.test(\"Temperature test succeeds\", function () {",
+          "    pm.expect(pm.response.code).to.equal(200);",
+          "});",
+          "",
+          "pm.test(\"Response time is acceptable\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+          "});",
+          "",
+          "pm.test(\"Response has correct structure\", function () {",
+          "    const responseData = pm.response.json();",
+          "    pm.expect(responseData).to.include.keys(['id', 'object', 'created', 'model', 'choices', 'usage']);",
+          "    pm.expect(responseData.object).to.equal('chat.completion');",
+          "    pm.expect(responseData.choices).to.be.an('array').that.is.not.empty;",
+          "});",
+          "",
+          "pm.test(\"Response quality is maintained\", function () {",
+          "    const responseData = pm.response.json();",
+          "    const content = responseData.choices[0].message.content;",
+          "    ",
+          "    // Should be coherent regardless of temperature",
+          "    pm.expect(content).to.be.a('string').that.is.not.empty;",
+          "    pm.expect(content.length).to.be.greaterThan(10);",
+          "    ",
+          "    // Should not be just random characters",
+          "    pm.expect(content).to.match(/[a-zA-Z]/);",
+          "});"
+        ]
+      }
+    }
+  ]
+}

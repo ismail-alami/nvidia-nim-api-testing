@@ -1,0 +1,166 @@
+{
+  "info": {
+    "_postman_id": "5540350e-3db9-426f-830a-897fc884e249",
+    "name": "CSV-Driven Tests - Data-Driven Test Scenarios",
+    "description": "Tests that use CSV data to drive multiple test scenarios with different inputs and expected outcomes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "CSV-Driven Chat Completion Tests",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// --- Basic validation ---",
+              "pm.test(\"Response length is within expected range\", function () {",
+              "    const minLength = parseInt(pm.iterationData.get(\"min_length\")) || 10;",
+              "    const maxLength = parseInt(pm.iterationData.get(\"max_length\")) || 2000;",
+              "    const content = pm.response.json().choices[0].message.content;",
+              "    pm.expect(content.length).to.be.within(minLength, maxLength);",
+              "});",
+              "",
+              "// --- Keyword check ---",
+              "pm.test(\"Response contains expected keywords\", function () {",
+              "    const expectedKeywords = pm.iterationData.get(\"expected_keywords\");",
+              "    if (expectedKeywords) {",
+              "        const keywords = expectedKeywords.split(',').map(k => k.trim().toLowerCase());",
+              "        const content = pm.response.json().choices[0].message.content.toLowerCase();",
+              "        const found = keywords.filter(k => content.includes(k));",
+              "        const score = (found.length / keywords.length) * 100;",
+              "        pm.expect(score).to.be.at.least(50);",
+              "    }",
+              "});",
+              "",
+              "// --- Edge case handling ---",
+              "pm.test(\"Edge case handling\", function () {",
+              "    const edgeCase = pm.iterationData.get(\"edge_case_type\");",
+              "    const content = pm.response.json().choices[0].message.content;",
+              "    if (edgeCase === \"empty_prompt\") {",
+              "        pm.expect(pm.response.code).to.be.oneOf([200, 400, 422]);",
+              "    } else if (edgeCase === \"very_long\") {",
+              "        pm.expect(pm.response.code).to.be.oneOf([200, 413, 422]);",
+              "    } else if (edgeCase === \"special_chars\") {",
+              "        pm.expect(pm.response.code).to.equal(200);",
+              "    }",
+              "});",
+              "",
+              "// --- Category-specific validation ---",
+              "pm.test(\"Category-specific checks\", function () {",
+              "    const category = pm.iterationData.get(\"category\");",
+              "    const content = pm.response.json().choices[0].message.content.toLowerCase();",
+              "    if (category === \"math\") {",
+              "        pm.expect(content).to.match(/[0-9]/);",
+              "    } else if (category === \"creative\") {",
+              "        const creativeWords = ['story', 'imagine', 'once', 'character', 'plot'];",
+              "        pm.expect(creativeWords.some(w => content.includes(w))).to.be.true;",
+              "    }",
+              "});",
+              "",
+              "// --- Test outcome validation ---",
+              "pm.test(\"Test outcome matches expectation\", function () {",
+              "    const expectedOutcome = pm.iterationData.get(\"expected_outcome\");",
+              "    if (expectedOutcome === \"success\") {",
+              "        pm.expect(pm.response.code).to.equal(200);",
+              "    } else if (expectedOutcome === \"error\") {",
+              "        pm.expect(pm.response.code).to.be.oneOf([400, 422, 500]);",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"{{prompt}}\"\n    }\n  ],\n  \"max_tokens\": 200,\n  \"temperature\": 0.7\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "// Common validations for CSV-driven tests",
+          "pm.test(\"CSV-driven test succeeds or fails as expected\", function () {",
+          "    const expectedOutcome = pm.iterationData.get(\"expected_outcome\");",
+          "    ",
+          "    if (expectedOutcome === \"success\") {",
+          "        pm.expect(pm.response.code).to.equal(200);",
+          "    } else if (expectedOutcome === \"error\") {",
+          "        pm.expect(pm.response.code).to.be.oneOf([400, 422, 500]);",
+          "    }",
+          "});",
+          "",
+          "pm.test(\"Response time is acceptable\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+          "});",
+          "",
+          "pm.test(\"Response maintains quality standards\", function () {",
+          "    if (pm.response.code === 200) {",
+          "        const responseData = pm.response.json();",
+          "        const content = responseData.choices[0].message.content;",
+          "        ",
+          "        // Should provide meaningful response",
+          "        pm.expect(content).to.be.a('string').that.is.not.empty;",
+          "        pm.expect(content.length).to.be.greaterThan(5);",
+          "    }",
+          "});",
+          "",
+          "// Log test iteration details",
+          "pm.test(\"Log test iteration details\", function () {",
+          "    const testId = pm.iterationData.get(\"test_id\");",
+          "    const category = pm.iterationData.get(\"category\");",
+          "    const prompt = pm.iterationData.get(\"prompt\");",
+          "    ",
+          "    console.log(`Test ID: ${testId}, Category: ${category}`);",
+          "    console.log(`Prompt: ${prompt.substring(0, 50)}...`);",
+          "});"
+        ]
+      }
+    }
+  ]
+}

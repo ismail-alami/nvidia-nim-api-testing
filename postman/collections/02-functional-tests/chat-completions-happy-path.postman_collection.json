@@ -1,0 +1,321 @@
+{
+  "info": {
+    "_postman_id": "8e69df53-f90f-4b61-a610-dc0b7f7b2eb5",
+    "name": "Chat Completions - Happy Path Tests",
+    "description": "Tests for the main chat completion functionality - basic requests, temperature variations, and multi-turn conversations.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Basic Chat Completion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Basic chat completion succeeds\", function () {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "pm.test(\"Response has correct structure\", function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData).to.include.keys(['id', 'object', 'created', 'model', 'choices', 'usage']);",
+              "    pm.expect(responseData.object).to.equal('chat.completion');",
+              "    pm.expect(responseData.choices).to.be.an('array').that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"AI generates appropriate response\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const message = responseData.choices[0].message.content;",
+              "    ",
+              "    pm.expect(message.length).to.be.greaterThan(5);",
+              "    pm.expect(message.length).to.be.lessThan(2000);",
+              "    ",
+              "    console.log(`AI Response: ${message}`);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"What is 2+2?\"}],\n      \"max_tokens\": 50,\n      \"temperature\": 0.1\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "System Prompt Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"System prompt is respected\", function () {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "pm.test(\"Response follows system instructions\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content.toLowerCase();",
+              "    ",
+              "    // Should show step-by-step work as instructed",
+              "    pm.expect(content).to.match(/(step|first|then|next|finally)/i);",
+              "    ",
+              "    console.log(`System prompt response: ${responseData.choices[0].message.content}`);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [\n        {\n          \"role\": \"system\",\n          \"content\": \"You are a helpful math tutor. Always show your work step by step.\"\n        },\n        {\n          \"role\": \"user\",\n          \"content\": \"How do I solve 3x + 5 = 14?\"\n        }\n      ],\n      \"max_tokens\": 200,\n      \"temperature\": 0.2\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "// Common validations for all chat completion requests",
+          "pm.test(\"Chat completion returns 200\", function () {",
+          "    pm.expect(pm.response.code).to.equal(200);",
+          "});",
+          "",
+          "pm.test(\"Response time is acceptable for chat\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+          "});",
+          "",
+          "pm.test(\"Response has correct content type\", function () {",
+          "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "});",
+          "",
+          "pm.test(\"Response has basic structure\", function () {",
+          "    const responseData = pm.response.json();",
+          "    pm.expect(responseData).to.include.keys(['id', 'object', 'created', 'model', 'choices', 'usage']);",
+          "    pm.expect(responseData.object).to.equal('chat.completion');",
+          "    pm.expect(responseData.choices).to.be.an('array').that.is.not.empty;",
+          "});",
+          "",
+          "pm.test(\"Response has correct Usage Tracking\", function () {",
+          "    const responseData = pm.response.json();",
+          "    pm.expect(responseData.usage).to.have.all.keys('prompt_tokens', 'completion_tokens', 'total_tokens');",
+          "    pm.expect(responseData.usage.total_tokens).to.equal(",
+          "        responseData.usage.prompt_tokens + responseData.usage.completion_tokens",
+          "    );",
+          "});",
+          "",
+          "pm.test(\"AI generated a response\", function () {",
+          "    const responseData = pm.response.json();",
+          "    const message = responseData.choices[0].message.content;",
+          "    const request = JSON.parse(pm.request.body);",
+          "    const userMessage = request.messages.find(msg => msg.role === 'user').content.toLowerCase();",
+          "",
+          "    // Basic relevance checks based on common question patterns",
+          "    if (userMessage.includes('calculate') || userMessage.includes('2+2')) {",
+          "        pm.expect(message).to.match(/[0-9]/); // Should contain numbers",
+          "    }",
+          "",
+          "    // General quality checks",
+          "    pm.expect(message.length).to.be.greaterThan(5); // Not too short",
+          "    pm.expect(message.length).to.be.lessThan(2000); // Not excessively long for simple queries",
+          "    ",
+          "    console.log(`AI Response: ${message}`);",
+          "});",
+          "",
+          "pm.test(\"Response is coherent and complete\", function () {",
+          "    const responseData = pm.response.json();",
+          "    const content = responseData.choices[0].message.content;",
+          "    ",
+          "    // Check for incomplete responses",
+          "    pm.expect(content).to.not.match(/\\[incomplete\\]|\\[truncated\\]|\\.\\.\\.$/i);",
+          "    ",
+          "    // Check it's not just repeating the question",
+          "    const request = JSON.parse(pm.request.body);",
+          "    const userMessage = request.messages.find(msg => msg.role === 'user').content;",
+          "    pm.expect(content.toLowerCase()).to.not.equal(userMessage.toLowerCase());",
+          "});",
+          "",
+          "pm.test(\"Response uses requested model\", function () {",
+          "    const responseData = pm.response.json();",
+          "    const request = JSON.parse(pm.request.body);",
+          "    ",
+          "    // Some models might return slightly different format, so check if it contains the base model name",
+          "    const requestedModel = request.model;",
+          "    const responseModel = responseData.model;",
+          "    ",
+          "    // Log for analysis",
+          "    console.log(`Requested: ${requestedModel}, Got: ${responseModel}`);",
+          "    ",
+          "    // Basic check for base model name",
+          "    pm.expect(responseModel).to.include(requestedModel.split('/')[1] || requestedModel);",
+          "});",
+          "",
+          "pm.test(\"Model respects message history\", function () {",
+          "    const request = JSON.parse(pm.request.body);",
+          "    ",
+          "    // If we sent multiple messages, ensure the model had context",
+          "    if (request.messages.length > 1) {",
+          "        const responseData = pm.response.json();",
+          "        const content = responseData.choices[0].message.content;",
+          "        ",
+          "        // This is a soft assertion - just log for now",
+          "        console.log(`Multi-turn conversation test - Messages: ${request.messages.length}`);",
+          "        pm.expect(content).to.be.a('string').that.is.not.empty;",
+          "    }",
+          "});",
+          "",
+          "// Store the conversation for potential follow-up",
+          "pm.test(\"Store conversation data for follow-up tests\", function () {",
+          "    const responseData = pm.response.json();",
+          "    const request = JSON.parse(pm.request.body);",
+          "    ",
+          "    const conversation = {",
+          "        messages: [...request.messages, responseData.choices[0].message],",
+          "        model: request.model,",
+          "        timestamp: new Date().toISOString()",
+          "    };",
+          "    ",
+          "    pm.environment.set(\"last_conversation\", JSON.stringify(conversation));",
+          "    pm.environment.set(\"last_response_tokens\", responseData.usage.completion_tokens.toString());",
+          "    ",
+          "    console.log(`Tokens used: ${responseData.usage.prompt_tokens} prompt + ${responseData.usage.completion_tokens} completion = ${responseData.usage.total_tokens} total`);",
+          "});",
+          "",
+          "// Performance logs for trend analysis",
+          "pm.test(\"Track response time patterns\", function () {",
+          "    const responseTime = pm.response.responseTime;",
+          "    const responseData = pm.response.json();",
+          "    const tokens = responseData.usage.completion_tokens;",
+          "    ",
+          "    // Store performance data",
+          "    const perfData = {",
+          "        responseTime: responseTime,",
+          "        tokensGenerated: tokens,",
+          "        tokensPerSecond: Math.round(tokens / (responseTime / 1000)),",
+          "        model: responseData.model,",
+          "        timestamp: new Date().toISOString()",
+          "    };",
+          "    ",
+          "    // Log performance metrics",
+          "    console.log(`Performance: ${perfData.tokensPerSecond} tokens/sec (${tokens} tokens in ${responseTime}ms)`);",
+          "    ",
+          "    // Store for trend analysis",
+          "    let perfHistory = pm.environment.get(\"performance_history\");",
+          "    if (!perfHistory) {",
+          "        perfHistory = [];",
+          "    } else {",
+          "        perfHistory = JSON.parse(perfHistory);",
+          "    }",
+          "    ",
+          "    perfHistory.push(perfData);",
+          "    ",
+          "    // Keep only last 10 measurements",
+          "    if (perfHistory.length > 10) {",
+          "        perfHistory = perfHistory.slice(-10);",
+          "    }",
+          "    ",
+          "    pm.environment.set(\"performance_history\", JSON.stringify(perfHistory));",
+          "    ",
+          "    // Basic performance assertion",
+          "    pm.expect(responseTime).to.be.below(10000); // should take 10s max",
+          "});",
+          "",
+          "pm.test(\"Response size is reasonable\", function () {",
+          "    const responseBody = pm.response.text();",
+          "    const bodySizeKB = (responseBody.length / 1024).toFixed(2);",
+          "    ",
+          "    console.log(`Response size: ${bodySizeKB} KB`);",
+          "    ",
+          "    // Reasonable size limits",
+          "    pm.expect(responseBody.length).to.be.below(50000); // 50KB max for typical responses",
+          "});",
+          "",
+          "// Test tokens handling",
+          "pm.test(\"Token request is handled\", function () {",
+          "    if (pm.response.code === 200) {",
+          "        const responseData = pm.response.json();",
+          "        pm.expect(responseData.choices[0].finish_reason).to.be.oneOf(['length', 'stop']);",
+          "        console.log(`Finish reason: ${responseData.choices[0].finish_reason}`);",
+          "    } else {",
+          "        pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+          "    }",
+          "});"
+        ]
+      }
+    }
+  ]
+}

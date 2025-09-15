@@ -1,0 +1,9 @@
+﻿test_id;prompt;category;expected_keywords;edge_case_type;expected_outcome
+1;What is 2+2?;math;2,4,addition;;success
+2;Tell me a story about a dragon;creative;dragon,story;;success
+3;;edge_case;;empty_prompt;error
+4;Write a detailed analysis of quantum physics and its implications for modern technology and science;edge_case;quantum,physics,technology;very_long;success
+5;你好世界 🌍 ¿Cómo estás?;edge_case;hello,world;special_chars;success
+6;How do I make coffee?;lifestyle;coffee,brew,grind;;success
+7;What's the weather like?;general;weather,climate;;success
+8;Explain machine learning;technical;machine,learning,algorithm;;success

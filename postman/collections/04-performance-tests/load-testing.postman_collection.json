@@ -1,0 +1,252 @@
+{
+  "info": {
+    "_postman_id": "e9836340-e126-4391-b519-63506e0b922d",
+    "name": "Load Testing - Performance and Stress Tests",
+    "description": "Tests to verify API performance under various load conditions and measure response times.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Rapid Request Handling",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Rapid request handling\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 429, 503]);",
+              "    ",
+              "    if (pm.response.code === 429) {",
+              "        console.log(\"Rate limiting encountered - this is expected behavior\");",
+              "        ",
+              "        const responseData = pm.response.text();",
+              "        console.log(`Rate limit response: ${responseData}`);",
+              "        ",
+              "        // Should have appropriate headers",
+              "        const retryAfter = pm.response.headers.get('Retry-After');",
+              "        if (retryAfter) {",
+              "            console.log(`Retry-After header: ${retryAfter} seconds`);",
+              "        }",
+              "    }",
+              "});",
+              "",
+              "pm.test(\"Response time under load\", function () {",
+              "    const responseTime = pm.response.responseTime;",
+              "    ",
+              "    // Even under load, response should be reasonable",
+              "    pm.expect(responseTime).to.be.below(15000); // 15 seconds max",
+              "    ",
+              "    console.log(`Response time under load: ${responseTime}ms`);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"Tell me about cats.\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 0.1\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "High Load Performance Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Performance under load\", function () {",
+              "    const responseTime = pm.response.responseTime;",
+              "    const timestamp = Date.now();",
+              "    ",
+              "    // Store performance data",
+              "    let loadData = pm.environment.get(\"load_test_data\") || \"[]\";",
+              "    loadData = JSON.parse(loadData);",
+              "    ",
+              "    const dataPoint = {",
+              "        timestamp: timestamp,",
+              "        responseTime: responseTime,",
+              "        statusCode: pm.response.code,",
+              "        requestId: pm.variables.get(\"requestId\") || Math.random().toString(36).substr(2, 9)",
+              "    };",
+              "    ",
+              "    loadData.push(dataPoint);",
+              "    ",
+              "    // Keep last 50 data points",
+              "    if (loadData.length > 50) {",
+              "        loadData = loadData.slice(-50);",
+              "    }",
+              "    ",
+              "    pm.environment.set(\"load_test_data\", JSON.stringify(loadData));",
+              "    ",
+              "    // Calculate statistics if we have enough data points",
+              "    if (loadData.length >= 5) {",
+              "        const recentData = loadData.slice(-10); // Last 10 requests",
+              "        const avgResponseTime = recentData.reduce((sum, d) => sum + d.responseTime, 0) / recentData.length;",
+              "        const maxResponseTime = Math.max(...recentData.map(d => d.responseTime));",
+              "        const successRate = (recentData.filter(d => d.statusCode === 200).length / recentData.length) * 100;",
+              "        ",
+              "        console.log(`Load test stats (last 10 requests):`);",
+              "        console.log(`- Average response time: ${Math.round(avgResponseTime)}ms`);",
+              "        console.log(`- Max response time: ${maxResponseTime}ms`);",
+              "        console.log(`- Success rate: ${successRate.toFixed(1)}%`);",
+              "        ",
+              "        // Performance degradation check",
+              "        if (loadData.length >= 20) {",
+              "            const firstHalf = loadData.slice(0, Math.floor(loadData.length / 2));",
+              "            const secondHalf = loadData.slice(Math.floor(loadData.length / 2));",
+              "            ",
+              "            const avgFirst = firstHalf.reduce((sum, d) => sum + d.responseTime, 0) / firstHalf.length;",
+              "            const avgSecond = secondHalf.reduce((sum, d) => sum + d.responseTime, 0) / secondHalf.length;",
+              "            ",
+              "            const degradation = ((avgSecond - avgFirst) / avgFirst) * 100;",
+              "            ",
+              "            if (Math.abs(degradation) > 5) {",
+              "                console.log(`Performance trend: ${degradation > 0 ? 'slower' : 'faster'} by ${Math.abs(degradation).toFixed(1)}%`);",
+              "            }",
+              "        }",
+              "    }",
+              "    ",
+              "    // Basic performance assertion",
+              "    pm.expect(responseTime).to.be.below(15000); // 15 second max even under load",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"You are an expert creative writing assistant, historian, cultural consultant, and literary editor. Your role is to help me draft a historically accurate, immersive, and emotionally compelling historical fiction novel set in the Mediterranean world.\"\n    }\n  ],\n  \"max_tokens\": 1000,\n  \"temperature\": 0.1\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "pm.test(\"Performance summary and analysis\", function () {",
+          "    const loadData = pm.environment.get(\"load_test_data\");",
+          "    const tokenData = pm.environment.get(\"token_analysis\");",
+          "    ",
+          "    if (loadData && tokenData) {",
+          "        const load = JSON.parse(loadData);",
+          "        const tokens = JSON.parse(tokenData);",
+          "        ",
+          "        console.log(\"=== PERFORMANCE SUMMARY ===\");",
+          "        ",
+          "        // Response time statistics",
+          "        const responseTimes = load.map(d => d.responseTime);",
+          "        const avgResponseTime = responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length;",
+          "        const minResponseTime = Math.min(...responseTimes);",
+          "        const maxResponseTime = Math.max(...responseTimes);",
+          "        const medianResponseTime = responseTimes.sort((a, b) => a - b)[Math.floor(responseTimes.length / 2)];",
+          "        ",
+          "        console.log(`Response Times:`);",
+          "        console.log(`- Average: ${Math.round(avgResponseTime)}ms`);",
+          "        console.log(`- Median: ${Math.round(medianResponseTime)}ms`);",
+          "        console.log(`- Min: ${minResponseTime}ms`);",
+          "        console.log(`- Max: ${maxResponseTime}ms`);",
+          "        ",
+          "        // Token efficiency",
+          "        const tokenEfficiencies = tokens.map(t => t.efficiency);",
+          "        const avgTokenEfficiency = tokenEfficiencies.reduce((a, b) => a + b, 0) / tokenEfficiencies.length;",
+          "        ",
+          "        console.log(`Token Efficiency:`);",
+          "        console.log(`- Average: ${avgTokenEfficiency.toFixed(1)}%`);",
+          "        ",
+          "        // Success rate",
+          "        const successfulRequests = load.filter(d => d.statusCode === 200).length;",
+          "        const successRate = (successfulRequests / load.length) * 100;",
+          "        ",
+          "        console.log(`Reliability:`);",
+          "        console.log(`- Success rate: ${successRate.toFixed(1)}%`);",
+          "        console.log(`- Total requests: ${load.length}`);",
+          "        ",
+          "        // Performance scoring",
+          "        let performanceScore = 100;",
+          "        if (avgResponseTime > 5000) performanceScore -= 20;",
+          "        if (avgResponseTime > 10000) performanceScore -= 20;",
+          "        if (successRate < 95) performanceScore -= 30;",
+          "        if (avgTokenEfficiency < 30) performanceScore -= 10;",
+          "        ",
+          "        console.log(`Overall Performance Score: ${Math.max(0, performanceScore)}/100`);",
+          "    }",
+          "});"
+        ]
+      }
+    }
+  ]
+}

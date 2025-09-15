@@ -1,0 +1,46 @@
+{
+  "name": "nvidia-nim-api-testing",
+  "version": "1.0.0",
+  "description": "Testing framework for NVIDIA NIM API endpoints - built for fun & learning",
+  "main": "index.js",
+  "scripts": {
+    "test:smoke": "newman run postman/collections/01-smoke-tests/smoke-tests.postman_collection.json -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/smoke-tests.html",
+    "test:functional": "newman run postman/collections/02-functional-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/functional-tests.html",
+    "test:negative": "newman run postman/collections/03-negative-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/negative-tests.html",
+    "test:performance": "newman run postman/collections/04-performance-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/performance-tests.html",
+    "test:security": "newman run postman/collections/05-security-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/security-tests.html",
+    "test:data-driven": "newman run postman/collections/06-data-driven-tests/csv-driven-tests.postman_collection.json -e postman/environments/dev.postman_environment.json -d test-data/csv/chat-completions-test-data.csv --reporters cli,html --reporter-html-export reports/html/data-driven-tests.html",
+    "test:all": "newman run postman/collections/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/all-tests.html",
+    "test:ci": "newman run postman/collections/ -e postman/environments/dev.postman_environment.json --reporters cli,junit --reporter-junit-export reports/junit/results.xml",
+    "test:staging": "newman run postman/collections/ -e postman/environments/staging.postman_environment.json --reporters cli,html --reporter-html-export reports/html/staging-tests.html",
+    "test:prod": "newman run postman/collections/ -e postman/environments/prod.postman_environment.json --reporters cli,html --reporter-html-export reports/html/prod-tests.html",
+    "setup": "node scripts/setup-environment.js",
+    "generate-data": "node scripts/generate-test-data.js"
+  },
+  "keywords": [
+    "api-testing",
+    "postman",
+    "newman",
+    "nvidia",
+    "nim",
+    "ai",
+    "testing-framework"
+  ],
+  "author": "Ismail Alami",
+  "license": "MIT",
+  "devDependencies": {
+    "newman": "^6.0.0",
+    "newman-reporter-html": "^1.0.5"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/nvidia-nim-api-testing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/nvidia-nim-api-testing/issues"
+  },
+  "homepage": "https://github.com/your-username/nvidia-nim-api-testing#readme"
+}

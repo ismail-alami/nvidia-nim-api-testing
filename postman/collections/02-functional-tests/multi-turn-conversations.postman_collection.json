@@ -1,0 +1,385 @@
+{
+	"info": {
+		"_postman_id": "multi-turn-001",
+		"name": "Multi-Turn Conversations - Context Preservation Tests",
+		"description": "Tests to verify that the AI maintains context and conversation flow across multiple message exchanges.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25571454"
+	},
+	"item": [
+		{
+			"name": "Multi-Turn Conversation - Japan Travel Planning",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Conversation context analysis\", function () {",
+							"    const responseData = pm.response.json();",
+							"    const request = JSON.parse(pm.request.body);",
+							"    ",
+							"    // Analyze conversation length and context",
+							"    const messageCount = request.messages.length;",
+							"    const totalTokens = responseData.usage.total_tokens;",
+							"    ",
+							"    console.log(`Conversation analysis: ${messageCount} messages, ${totalTokens} total tokens`);",
+							"    ",
+							"    // Check that we have a multi-turn conversation",
+							"    pm.expect(messageCount).to.be.at.least(3, \"Should have at least 3 messages for multi-turn test\");",
+							"    ",
+							"    // Verify conversation structure",
+							"    const roles = request.messages.map(msg => msg.role);",
+							"    const hasSystemMessage = roles.includes('system');",
+							"    const userMessages = roles.filter(role => role === 'user').length;",
+							"    const assistantMessages = roles.filter(role => role === 'assistant').length;",
+							"    ",
+							"    console.log(`Message roles: ${userMessages} user, ${assistantMessages} assistant${hasSystemMessage ? ', 1 system' : ''}`);",
+							"    ",
+							"    // Should have alternating user/assistant pattern (after optional system message)",
+							"    pm.expect(userMessages).to.be.at.least(2, \"Should have multiple user messages\");",
+							"    pm.expect(assistantMessages).to.be.at.least(1, \"Should have assistant responses\");",
+							"});",
+							"",
+							"pm.test(\"Response relevance to conversation flow\", function () {",
+							"    const responseData = pm.response.json();",
+							"    const request = JSON.parse(pm.request.body);",
+							"    ",
+							"    // Get the most recent user message",
+							"    const userMessages = request.messages.filter(msg => msg.role === 'user');",
+							"    const lastUserMessage = userMessages[userMessages.length - 1].content.toLowerCase();",
+							"    const aiResponse = responseData.choices[0].message.content.toLowerCase();",
+							"    ",
+							"    // Response should be relevant to the last user question",
+							"    if (lastUserMessage.includes('spring') || lastUserMessage.includes('visit')) {",
+							"        pm.expect(aiResponse).to.match(/(weather|pleasant|sakura|blossom|may|march)/i,",
+							"            \"Should suggest that it's a good time to visit from March to May\");",
+							"    }",
+							"    ",
+							"    // Response should maintain conversational flow",
+							"    pm.expect(aiResponse.length).to.be.greaterThan(50, ",
+							"        \"Multi-turn responses should be substantial\");",
+							"    ",
+							"    console.log(\"✓ Response is relevant and maintains conversation flow\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{api_key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [\n        {\n          \"role\": \"user\",\n          \"content\": \"I'm planning to go to Japan.\"\n        },\n        {\n          \"role\": \"assistant\", \n          \"content\": \"That sounds exciting! What time of year are you planning to visit?\"\n        },\n        {\n          \"role\": \"user\",\n          \"content\": \"Spring. Is that a good time to visit?\"\n        }\n      ],\n      \"max_tokens\": 500,\n      \"temperature\": 0.2\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/chat/completions",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"chat",
+						"completions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Birthday Party Planning - Turn 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"AI provides helpful initial response\", function () {",
+							"    const responseData = pm.response.json();",
+							"    const content = responseData.choices[0].message.content.toLowerCase();",
+							"    ",
+							"    // Should acknowledge the context (birthday, daughter, unicorns)",
+							"    const contextKeywords = ['birthday', 'party', 'daughter', 'unicorn'];"",
+							"    const mentionedKeywords = contextKeywords.filter(keyword => ",
+							"        content.includes(keyword)",
+							"    );",
+							"    ",
+							"    pm.expect(mentionedKeywords.length).to.be.at.least(2, ",
+							"        `Should mention at least 2 context keywords, found: ${mentionedKeywords.join(', ')}`",
+							"    );",
+							"    ",
+							"    console.log(`Turn 1 - Context keywords found: ${mentionedKeywords.join(', ')}`);",
+							"    ",
+							"    // Store conversation for next turn",
+							"    const request = JSON.parse(pm.request.body);",
+							"    const conversation = [",
+							"        ...request.messages,",
+							"        responseData.choices[0].message",
+							"    ];",
+							"    pm.environment.set(\"conversation_turn1\", JSON.stringify(conversation));",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{api_key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"I'm planning a birthday party for my 8-year-old daughter. She loves unicorns.\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 0.1\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/chat/completions",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"chat",
+						"completions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Birthday Party Planning - Turn 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Second conversation turn maintains context\", function () {",
+							"    pm.expect(pm.response.code).to.equal(200);",
+							"    ",
+							"    const responseData = pm.response.json();",
+							"    const content = responseData.choices[0].message.content.toLowerCase();",
+							"    ",
+							"    // Should reference budget and decorations",
+							"    pm.expect(content).to.match(/(decoration|budget|\\$100|hundred)/i);",
+							"    ",
+							"    // Should maintain unicorn theme from turn 1",
+							"    pm.expect(content).to.match(/(unicorn|theme|party)/i);",
+							"    ",
+							"    console.log(\"Turn 2 - Context maintained: budget and unicorn theme referenced\");",
+							"    ",
+							"    // Store updated conversation",
+							"    const request = JSON.parse(pm.request.body);",
+							"    const conversation = [",
+							"        ...request.messages,",
+							"        responseData.choices[0].message",
+							"    ];",
+							"    pm.environment.set(\"conversation_turn2\", JSON.stringify(conversation));",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{api_key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"What about decorations? I have a budget of $100.\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 0.1\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/chat/completions",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"chat",
+						"completions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Birthday Party Planning - Turn 3",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Third turn shows memory of full conversation\", function () {",
+							"    pm.expect(pm.response.code).to.equal(200);",
+							"    ",
+							"    const responseData = pm.response.json();",
+							"    const content = responseData.choices[0].message.content.toLowerCase();",
+							"    ",
+							"    // Should address latex allergy concern",
+							"    pm.expect(content).to.match(/(latex|allergy|alternative|balloon)/i);",
+							"    ",
+							"    // Should still maintain context from previous turns",
+							"    const contextCheck = {",
+							"        unicorns: content.includes('unicorn'),",
+							"        budget: content.includes('budget') || content.includes('100') || content.includes('$'),",
+							"        balloons: content.includes('balloon') || content.includes('latex'),",
+							"        alternatives: content.includes('alternative') || content.includes('foil') || content.includes('paper')",
+							"    };",
+							"    ",
+							"    console.log(\"Turn 3 - Context preservation:\", contextCheck);",
+							"    ",
+							"    // Should address the allergy concern",
+							"    pm.expect(contextCheck.balloons || contextCheck.alternatives).to.be.true;",
+							"    ",
+							"    // Store final conversation",
+							"    const request = JSON.parse(pm.request.body);",
+							"    const fullConversation = [",
+							"        ...request.messages,",
+							"        responseData.choices[0].message",
+							"    ];",
+							"    pm.environment.set(\"full_conversation\", JSON.stringify(fullConversation));",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{api_key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"She's also allergic to latex balloons. Any alternatives?\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 0.1\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/chat/completions",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"chat",
+						"completions"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"// Common validations for multi-turn conversations",
+					"pm.test(\"Multi-turn conversation succeeds\", function () {",
+					"    pm.expect(pm.response.code).to.equal(200);",
+					"});",
+					"",
+					"pm.test(\"Response time is acceptable\", function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(10000);",
+					"});",
+					"",
+					"pm.test(\"Response maintains conversation quality\", function () {",
+					"    const responseData = pm.response.json();",
+					"    const content = responseData.choices[0].message.content;",
+					"    ",
+					"    // Should be coherent and relevant",
+					"    pm.expect(content).to.be.a('string').that.is.not.empty;",
+					"    pm.expect(content.length).to.be.greaterThan(20);",
+					"    ",
+					"    // Should not be just repeating previous messages",
+					"    const request = JSON.parse(pm.request.body);",
+					"    const lastUserMessage = request.messages[request.messages.length - 1].content;",
+					"    pm.expect(content.toLowerCase()).to.not.equal(lastUserMessage.toLowerCase());",
+					"});"
+				]
+			}
+		}
+	]
+}

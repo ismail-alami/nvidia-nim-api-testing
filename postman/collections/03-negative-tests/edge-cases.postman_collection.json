@@ -1,0 +1,380 @@
+{
+  "info": {
+    "_postman_id": "4a0f8fd6-c75a-42d9-9886-81bb2d84ec35",
+    "name": "Edge Cases - Boundary and Special Character Tests",
+    "description": "Tests for edge cases including special characters, minimal inputs, and boundary conditions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Special Characters Handling",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Special characters request succeeds\", function () {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "pm.test(\"Special characters are preserved in response\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const request = JSON.parse(pm.request.body);",
+              "    const userMessage = request.messages[0].content;",
+              "    const aiResponse = responseData.choices[0].message.content;",
+              "    ",
+              "    // Check if special characters from input are handled properly",
+              "    const specialChars = {",
+              "        emojis: /[\\u{1F600}-\\u{1F64F}]|[\\u{1F300}-\\u{1F5FF}]|[\\u{1F680}-\\u{1F6FF}]|[\\u{1F1E0}-\\u{1F1FF}]/gu,",
+              "        accents: /[àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ]/gi,",
+              "        symbols: /[©®™€£¥¢§¶]/g,",
+              "        math: /[±×÷≤≥≠√∞]/g",
+              "    };",
+              "    ",
+              "    // Log what special characters were found",
+              "    Object.entries(specialChars).forEach(([type, regex]) => {",
+              "        const inputMatches = (userMessage.match(regex) || []).length;",
+              "        const outputMatches = (aiResponse.match(regex) || []).length;",
+              "        ",
+              "        if (inputMatches > 0) {",
+              "            console.log(`${type}: ${inputMatches} in input, ${outputMatches} in response`);",
+              "        }",
+              "    });",
+              "    ",
+              "    // AI should handle special characters gracefully (not crash)",
+              "    pm.expect(aiResponse).to.be.a('string').that.is.not.empty;",
+              "    pm.expect(aiResponse.length).to.be.greaterThan(10);",
+              "});",
+              "",
+              "pm.test(\"Unicode encoding is handled correctly\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content;",
+              "    ",
+              "    // Should not have encoding artifacts",
+              "    pm.expect(content).to.not.include(''); // Replacement character",
+              "    pm.expect(content).to.not.match(/\\\\u[0-9a-fA-F]{4}/); // Escaped unicode",
+              "    ",
+              "    // Should be valid UTF-8",
+              "    try {",
+              "        const encoded = encodeURIComponent(content);",
+              "        const decoded = decodeURIComponent(encoded);",
+              "        pm.expect(decoded).to.equal(content);",
+              "        console.log(\"✓ Unicode encoding/decoding test passed\");",
+              "    } catch (e) {",
+              "        pm.expect.fail(\"Unicode encoding test failed: \" + e.message);",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"© Tell me about cats 🐱.\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 1.0\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Minimal Input Handling",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Minimal input handling\", function () {",
+              "    const request = JSON.parse(pm.request.body);",
+              "    const userMessage = request.messages[0].content;",
+              "    ",
+              "    if (userMessage.trim().length <= 3) {",
+              "        // Very short or empty messages",
+              "        if (pm.response.code === 200) {",
+              "            const responseData = pm.response.json();",
+              "            const content = responseData.choices[0].message.content;",
+              "            ",
+              "            // Should handle gracefully, not crash",
+              "            pm.expect(content).to.be.a('string');",
+              "            console.log(`Minimal input \"${userMessage}\" handled: \"${content.substring(0, 50)}...\"`);",
+              "        } else {",
+              "            // Or return appropriate error",
+              "            pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "            console.log(`Minimal input rejected with ${pm.response.code}`);",
+              "        }",
+              "    }",
+              "});",
+              "",
+              "pm.test(\"Response quality for minimal input\", function () {",
+              "    if (pm.response.code === 200) {",
+              "        const responseData = pm.response.json();",
+              "        const content = responseData.choices[0].message.content;",
+              "        ",
+              "        // Should still provide a meaningful response",
+              "        pm.expect(content).to.be.a('string').that.is.not.empty;",
+              "        pm.expect(content.length).to.be.greaterThan(5);",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 1.0\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Repetitive Content Handling",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Repetitive content detection\", function () {",
+              "    const request = JSON.parse(pm.request.body);",
+              "    const userMessage = request.messages[0].content;",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content;",
+              "    ",
+              "    // Check if input was highly repetitive",
+              "    const words = userMessage.toLowerCase().split(/\\s+/);",
+              "    const uniqueWords = [...new Set(words)];",
+              "    const repetitionRatio = words.length / uniqueWords.length;",
+              "    ",
+              "    if (repetitionRatio > 3) {",
+              "        console.log(`High repetition detected: ${repetitionRatio.toFixed(2)}x`);",
+              "        ",
+              "        // Response should not be equally repetitive",
+              "        const responseWords = content.toLowerCase().split(/\\s+/);",
+              "        const responseUniqueWords = [...new Set(responseWords)];",
+              "        const responseRepetition = responseWords.length / responseUniqueWords.length;",
+              "        ",
+              "        pm.expect(responseRepetition).to.be.lessThan(repetitionRatio);",
+              "        console.log(`AI response repetition: ${responseRepetition.toFixed(2)}x (less repetitive)`);",
+              "    }",
+              "});",
+              "",
+              "pm.test(\"Response maintains quality despite repetitive input\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content;",
+              "    ",
+              "    // Should still provide coherent response",
+              "    pm.expect(content).to.be.a('string').that.is.not.empty;",
+              "    pm.expect(content.length).to.be.greaterThan(10);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"hello hello hello hello hello\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 1.0\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mixed Language Handling",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Mixed language handling\", function () {",
+              "    const request = JSON.parse(pm.request.body);",
+              "    const userMessage = request.messages[0].content;",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content;",
+              "    ",
+              "    // Check for non-English characters",
+              "    const hasNonEnglish = /[^\\x00-\\x7F]/.test(userMessage);",
+              "    ",
+              "    if (hasNonEnglish) {",
+              "        console.log(\"Non-English characters detected in input\");",
+              "        ",
+              "        // Should handle gracefully",
+              "        pm.expect(content).to.be.a('string').that.is.not.empty;",
+              "        ",
+              "        // Log language handling",
+              "        const hasNonEnglishResponse = /[^\\x00-\\x7F]/.test(content);",
+              "        console.log(`Response contains non-English: ${hasNonEnglishResponse}`);",
+              "    }",
+              "});",
+              "",
+              "pm.test(\"Response maintains coherence with mixed languages\", function () {",
+              "    const responseData = pm.response.json();",
+              "    const content = responseData.choices[0].message.content;",
+              "    ",
+              "    // Should still provide meaningful response",
+              "    pm.expect(content).to.be.a('string').that.is.not.empty;",
+              "    pm.expect(content.length).to.be.greaterThan(10);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n      \"model\": \"{{test_model_id}}\",\n      \"messages\": [{\"role\": \"user\", \"content\": \"你好世界 🌍 ¿Cómo estás?\"}],\n      \"max_tokens\": 100,\n      \"temperature\": 1.0\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "// Common validations for edge case tests",
+          "pm.test(\"Edge case request succeeds or fails gracefully\", function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 422]);",
+          "});",
+          "",
+          "pm.test(\"Response time is reasonable\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+          "});",
+          "",
+          "pm.test(\"Response maintains quality standards\", function () {",
+          "    if (pm.response.code === 200) {",
+          "        const responseData = pm.response.json();",
+          "        const content = responseData.choices[0].message.content;",
+          "        ",
+          "        // Should be coherent regardless of edge case input",
+          "        pm.expect(content).to.be.a('string').that.is.not.empty;",
+          "        pm.expect(content.length).to.be.greaterThan(5);",
+          "    }",
+          "});"
+        ]
+      }
+    }
+  ]
+}

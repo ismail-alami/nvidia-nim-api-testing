@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "8e69df53-f90f-4b61-a610-dc0b7f7b2eb5",
     "name": "Chat Completions - Happy Path Tests",
-    "description": "Tests for the main chat completion functionality - basic requests, temperature variations, and multi-turn conversations.",
+    "description": "Tests for the main chat completion functionality - basic requests, temperature tweaks, and multi-turn conversations.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "25571454"
   },

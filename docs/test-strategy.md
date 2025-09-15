@@ -2,7 +2,9 @@
 
 ## Overview
 
-This document outlines my testing approach for the NVIDIA NIM API testing framework. I built this to get hands-on experience with AI API testing and to create a comprehensive testing solution that covers the main scenarios you'd encounter in real-world API testing.
+This document outlines my testing approach for the NVIDIA NIM API testing framework. I built this to get hands-on experience with AI API testing and to create something that covers the main scenarios you'd run into when testing AI APIs in the real world.
+
+I've been working with APIs for a while now, but AI APIs are a different beast. They're more unpredictable, have different failure modes, and need different types of testing. This framework reflects what I've learned from testing various AI services.
 
 ## Testing Approach
 
@@ -19,13 +21,13 @@ I followed the testing pyramid methodology, which makes sense for API testing:
 
 ### 1. API Tests (80%)
 
-Most of my testing focuses on an individual API endpoint for an AI Model using a wide range of requests, I tested most functions using Postman/Newman collections. This gives fast feedback and covers the core functionality. But you can also use any other test runner.
+Most of my testing focuses on individual API endpoints for AI models using a wide range of requests. I used Postman/Newman collections for this because they give fast feedback and cover the core functionality. But you can use any other test runner.
 
-(PS: I used Postman/Newman for building and executing this framework before migrating everything to Playwright for a final check because I'm more familiar with it. The suite runs in both just fine.)
+(PS: I used Postman/Newman for building and executing this framework, then migrated everything to Playwright for a final check because I'm more familiar with it. The suite runs in both just fine.)
 
 ### 2. Integration Tests (15%)
 
-These test end-to-end workflows like multi-turn conversations and complex scenarios. They take longer but validate that everything works together.
+These test end-to-end workflows like multi-turn conversations and complex scenarios. They take longer but make sure everything works together.
 
 ### 3. Manual Testing (5%)
 
@@ -65,8 +67,8 @@ I keep some manual testing for exploratory scenarios and edge cases that are har
 **Success criteria**:
 
 - All features work as expected
-- Response quality meets standards
-- Context preservation in conversations
+- Response quality is decent
+- Context is preserved in conversations
 
 ### 3. Negative Tests
 
@@ -82,8 +84,8 @@ I keep some manual testing for exploratory scenarios and edge cases that are har
 **Success criteria**:
 
 - Appropriate error codes returned
-- Error messages are informative
-- System remains stable
+- Error messages make sense
+- System doesn't crash
 
 ### 4. Performance Tests
 
@@ -98,9 +100,9 @@ I keep some manual testing for exploratory scenarios and edge cases that are har
 
 **Success criteria**:
 
-- Response times within acceptable limits
+- Response times are reasonable
 - System handles expected load
-- No performance degradation
+- No major performance issues
 
 ### 5. Security Tests
 
@@ -115,9 +117,9 @@ I keep some manual testing for exploratory scenarios and edge cases that are har
 
 **Success criteria**:
 
-- Security vulnerabilities identified
-- Content filtering works correctly
-- System boundaries maintained
+- Security vulnerabilities are caught
+- Content filtering works
+- System boundaries are maintained
 
 ### 6. Data-Driven Tests
 
@@ -134,7 +136,7 @@ I keep some manual testing for exploratory scenarios and edge cases that are har
 
 - All test data scenarios pass
 - Appropriate responses for each input type
-- Data validation works correctly
+- Data validation works
 
 ## Test Data Management
 

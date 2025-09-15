@@ -2,7 +2,7 @@
 
 /**
  * Test data generator for NVIDIA NIM API Testing Framework
- * Just generates some additional test data to work with
+ * Generate some additional test data to work with
  */
 
 const fs = require("fs");
@@ -87,4 +87,4 @@ const fixturesPath = path.join(
 fs.writeFileSync(fixturesPath, JSON.stringify(testFixtures, null, 2));
 console.log("Generated test fixtures JSON");
 
-console.log("\nTest data generation completed!");
+console.log("\nTest data generation done!");

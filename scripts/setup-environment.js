@@ -8,7 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 
-console.log("Setting up NVIDIA NIM API Testing Framework...\n");
+console.log("Setting up the testing framework...\n");
 
 // Check if Node.js version is compatible
 const nodeVersion = process.version;
@@ -22,7 +22,7 @@ if (majorVersion < 14) {
   process.exit(1);
 }
 
-console.log("Node.js version check passed:", nodeVersion);
+console.log("Node.js version looks good:", nodeVersion);
 
 // Create necessary directories
 const directories = [
@@ -47,8 +47,8 @@ try {
   require("newman");
   console.log("Newman is installed");
 } catch (error) {
-  console.log("Newman not found. You'll need to install it:");
-  console.log("Run: npm install newman newman-reporter-html");
+  console.log("Newman not found. Install it with:");
+  console.log("npm install newman newman-reporter-html");
 }
 
 // Create environment template
@@ -76,9 +76,9 @@ if (!fs.existsSync(envPath)) {
   console.log("Created .env.template file");
 }
 
-console.log("\nSetup completed successfully!");
+console.log("\nSetup done!");
 console.log("\nNext steps:");
-console.log("1. Copy .env.template to .env and fill in your API keys");
+console.log("1. Copy .env.template to .env and add your API keys");
 console.log("2. Run: npm install");
 console.log("3. Run: npm run test:smoke");
-console.log("\nFor more information, see README.md");
+console.log("\nCheck README.md for more info");

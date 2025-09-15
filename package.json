@@ -1,7 +1,7 @@
 {
   "name": "nvidia-nim-api-testing",
   "version": "1.0.0",
-  "description": "Testing framework for NVIDIA NIM API endpoints - built for fun & learning",
+  "description": "Testing framework for NVIDIA NIM API endpoints - started as a weekend experiment",
   "main": "index.js",
   "scripts": {
     "test:smoke": "newman run postman/collections/01-smoke-tests/smoke-tests.postman_collection.json -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/smoke-tests.html",
@@ -9,13 +9,22 @@
     "test:negative": "newman run postman/collections/03-negative-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/negative-tests.html",
     "test:performance": "newman run postman/collections/04-performance-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/performance-tests.html",
     "test:security": "newman run postman/collections/05-security-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/security-tests.html",
+    "test:contract": "newman run postman/collections/06-contract-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/contract-tests.html",
     "test:data-driven": "newman run postman/collections/06-data-driven-tests/csv-driven-tests.postman_collection.json -e postman/environments/dev.postman_environment.json -d test-data/csv/chat-completions-test-data.csv --reporters cli,html --reporter-html-export reports/html/data-driven-tests.html",
     "test:all": "newman run postman/collections/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/all-tests.html",
+    "test:parallel": "node scripts/parallel-test-runner.js",
     "test:ci": "newman run postman/collections/ -e postman/environments/dev.postman_environment.json --reporters cli,junit --reporter-junit-export reports/junit/results.xml",
     "test:staging": "newman run postman/collections/ -e postman/environments/staging.postman_environment.json --reporters cli,html --reporter-html-export reports/html/staging-tests.html",
     "test:prod": "newman run postman/collections/ -e postman/environments/prod.postman_environment.json --reporters cli,html --reporter-html-export reports/html/prod-tests.html",
     "setup": "node scripts/setup-environment.js",
-    "generate-data": "node scripts/generate-test-data.js"
+    "generate-data": "node scripts/generate-test-data.js",
+    "manage-data": "node scripts/test-data-manager.js",
+    "monitor:performance": "node scripts/performance-monitor.js",
+    "monitor:production": "node scripts/production-monitor.js",
+    "report:generate": "node scripts/test-report-generator.js",
+    "report:trends": "node scripts/test-report-generator.js && echo 'Trend analysis completed'",
+    "validate:environment": "node scripts/parallel-test-runner.js --validate-only",
+    "cleanup": "node scripts/test-data-manager.js --cleanup-only"
   },
   "keywords": [
     "api-testing",

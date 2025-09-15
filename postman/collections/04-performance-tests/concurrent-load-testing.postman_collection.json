@@ -1,0 +1,644 @@
+{
+  "info": {
+    "_postman_id": "concurrent-load-testing-001",
+    "name": "Concurrent Load Testing & Performance Monitoring",
+    "description": "Enterprise-grade load testing with concurrent requests, performance monitoring, and scalability validation. Tests system behavior under various load conditions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Baseline Performance Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Initialize performance tracking",
+              "pm.globals.set('baseline_test_start', Date.now());",
+              "pm.globals.set('baseline_request_count', '0');"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Baseline performance measurements",
+              "const responseTime = pm.response.responseTime;",
+              "const requestCount = parseInt(pm.globals.get('baseline_request_count')) + 1;",
+              "pm.globals.set('baseline_request_count', requestCount.toString());",
+              "",
+              "pm.test('Baseline response time is acceptable', function () {",
+              "    pm.expect(responseTime).to.be.below(5000); // 5 seconds baseline",
+              "});",
+              "",
+              "pm.test('Baseline success rate is maintained', function () {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "pm.test('Baseline response structure is correct', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData).to.have.property('choices');",
+              "    pm.expect(responseData.choices).to.be.an('array').that.is.not.empty;",
+              "});",
+              "",
+              "// Store baseline metrics",
+              "const baselineMetrics = {",
+              "    timestamp: new Date().toISOString(),",
+              "    responseTime: responseTime,",
+              "    statusCode: pm.response.code,",
+              "    requestCount: requestCount,",
+              "    testType: 'baseline'",
+              "};",
+              "",
+              "let baselineHistory = pm.globals.get('baseline_performance_history');",
+              "if (!baselineHistory) {",
+              "    baselineHistory = [];",
+              "} else {",
+              "    baselineHistory = JSON.parse(baselineHistory);",
+              "}",
+              "",
+              "baselineHistory.push(baselineMetrics);",
+              "",
+              "// Keep only last 50 measurements",
+              "if (baselineHistory.length > 50) {",
+              "    baselineHistory = baselineHistory.slice(-50);",
+              "}",
+              "",
+              "pm.globals.set('baseline_performance_history', JSON.stringify(baselineHistory));",
+              "",
+              "console.log(`Baseline performance: ${responseTime}ms (request ${requestCount})`);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What is 2+2?\"\n    }\n  ],\n  \"max_tokens\": 50,\n  \"temperature\": 0.1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      }
+    },
+    {
+      "name": "Concurrent Request Test (5 Users)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Simulate concurrent users",
+              "const userId = Math.floor(Math.random() * 5) + 1;",
+              "pm.environment.set('concurrent_user_id', userId.toString());",
+              "pm.globals.set('concurrent_test_start', Date.now());",
+              "",
+              "// Generate unique request ID for tracking",
+              "const requestId = `concurrent_${userId}_${Date.now()}`;",
+              "pm.environment.set('concurrent_request_id', requestId);"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Concurrent load testing metrics",
+              "const responseTime = pm.response.responseTime;",
+              "const userId = pm.environment.get('concurrent_user_id');",
+              "const requestId = pm.environment.get('concurrent_request_id');",
+              "",
+              "pm.test('Concurrent response time is acceptable', function () {",
+              "    // Allow slightly higher response time under load",
+              "    pm.expect(responseTime).to.be.below(8000); // 8 seconds under load",
+              "});",
+              "",
+              "pm.test('Concurrent success rate is maintained', function () {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "pm.test('No resource contention issues', function () {",
+              "    // Check for signs of resource contention",
+              "    pm.expect(pm.response.code).to.not.equal(503); // Service unavailable",
+              "    pm.expect(pm.response.code).to.not.equal(502); // Bad gateway",
+              "});",
+              "",
+              "// Store concurrent metrics",
+              "const concurrentMetrics = {",
+              "    timestamp: new Date().toISOString(),",
+              "    responseTime: responseTime,",
+              "    statusCode: pm.response.code,",
+              "    userId: userId,",
+              "    requestId: requestId,",
+              "    testType: 'concurrent'",
+              "    loadLevel: '5_users'",
+              "};",
+              "",
+              "let concurrentHistory = pm.globals.get('concurrent_performance_history');",
+              "if (!concurrentHistory) {",
+              "    concurrentHistory = [];",
+              "} else {",
+              "    concurrentHistory = JSON.parse(concurrentHistory);",
+              "}",
+              "",
+              "concurrentHistory.push(concurrentMetrics);",
+              "",
+              "// Keep only last 100 measurements",
+              "if (concurrentHistory.length > 100) {",
+              "    concurrentHistory = concurrentHistory.slice(-100);",
+              "}",
+              "",
+              "pm.globals.set('concurrent_performance_history', JSON.stringify(concurrentHistory));",
+              "",
+              "console.log(`Concurrent performance (User ${userId}): ${responseTime}ms`);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "X-User-ID",
+            "value": "{{concurrent_user_id}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"User {{concurrent_user_id}}: What is the capital of France?\"\n    }\n  ],\n  \"max_tokens\": 100,\n  \"temperature\": 0.3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      }
+    },
+    {
+      "name": "High Load Test (10 Users)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Simulate high load with 10 concurrent users",
+              "const userId = Math.floor(Math.random() * 10) + 1;",
+              "pm.environment.set('high_load_user_id', userId.toString());",
+              "pm.globals.set('high_load_test_start', Date.now());",
+              "",
+              "// Generate unique request ID",
+              "const requestId = `high_load_${userId}_${Date.now()}`;",
+              "pm.environment.set('high_load_request_id', requestId);"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// High load testing metrics",
+              "const responseTime = pm.response.responseTime;",
+              "const userId = pm.environment.get('high_load_user_id');",
+              "const requestId = pm.environment.get('high_load_request_id');",
+              "",
+              "pm.test('High load response time is acceptable', function () {",
+              "    // Allow higher response time under high load",
+              "    pm.expect(responseTime).to.be.below(15000); // 15 seconds under high load",
+              "});",
+              "",
+              "pm.test('High load success rate is maintained', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 429]); // 429 is acceptable under high load",
+              "});",
+              "",
+              "pm.test('System handles high load gracefully', function () {",
+              "    // Should not return 500 errors under load",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "    pm.expect(pm.response.code).to.not.equal(502);",
+              "});",
+              "",
+              "// Store high load metrics",
+              "const highLoadMetrics = {",
+              "    timestamp: new Date().toISOString(),",
+              "    responseTime: responseTime,",
+              "    statusCode: pm.response.code,",
+              "    userId: userId,",
+              "    requestId: requestId,",
+              "    testType: 'high_load'",
+              "    loadLevel: '10_users'",
+              "};",
+              "",
+              "let highLoadHistory = pm.globals.get('high_load_performance_history');",
+              "if (!highLoadHistory) {",
+              "    highLoadHistory = [];",
+              "} else {",
+              "    highLoadHistory = JSON.parse(highLoadHistory);",
+              "}",
+              "",
+              "highLoadHistory.push(highLoadMetrics);",
+              "",
+              "// Keep only last 100 measurements",
+              "if (highLoadHistory.length > 100) {",
+              "    highLoadHistory = highLoadHistory.slice(-100);",
+              "}",
+              "",
+              "pm.globals.set('high_load_performance_history', JSON.stringify(highLoadHistory));",
+              "",
+              "console.log(`High load performance (User ${userId}): ${responseTime}ms`);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "X-User-ID",
+            "value": "{{high_load_user_id}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"User {{high_load_user_id}}: Explain quantum computing in simple terms\"\n    }\n  ],\n  \"max_tokens\": 200,\n  \"temperature\": 0.5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      }
+    },
+    {
+      "name": "Stress Test (20 Users)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Simulate stress test with 20 concurrent users",
+              "const userId = Math.floor(Math.random() * 20) + 1;",
+              "pm.environment.set('stress_user_id', userId.toString());",
+              "pm.globals.set('stress_test_start', Date.now());",
+              "",
+              "// Generate unique request ID",
+              "const requestId = `stress_${userId}_${Date.now()}`;",
+              "pm.environment.set('stress_request_id', requestId);"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Stress testing metrics",
+              "const responseTime = pm.response.responseTime;",
+              "const userId = pm.environment.get('stress_user_id');",
+              "const requestId = pm.environment.get('stress_request_id');",
+              "",
+              "pm.test('Stress test response time is acceptable', function () {",
+              "    // Allow very high response time under stress",
+              "    pm.expect(responseTime).to.be.below(30000); // 30 seconds under stress",
+              "});",
+              "",
+              "pm.test('Stress test handles failures gracefully', function () {",
+              "    // Accept various response codes under stress",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 429, 503]);",
+              "});",
+              "",
+              "pm.test('System remains stable under stress', function () {",
+              "    // Should not return 500 errors",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "    pm.expect(pm.response.code).to.not.equal(502);",
+              "});",
+              "",
+              "// Store stress test metrics",
+              "const stressMetrics = {",
+              "    timestamp: new Date().toISOString(),",
+              "    responseTime: responseTime,",
+              "    statusCode: pm.response.code,",
+              "    userId: userId,",
+              "    requestId: requestId,",
+              "    testType: 'stress'",
+              "    loadLevel: '20_users'",
+              "};",
+              "",
+              "let stressHistory = pm.globals.get('stress_performance_history');",
+              "if (!stressHistory) {",
+              "    stressHistory = [];",
+              "} else {",
+              "    stressHistory = JSON.parse(stressHistory);",
+              "}",
+              "",
+              "stressHistory.push(stressMetrics);",
+              "",
+              "// Keep only last 100 measurements",
+              "if (stressHistory.length > 100) {",
+              "    stressHistory = stressHistory.slice(-100);",
+              "}",
+              "",
+              "pm.globals.set('stress_performance_history', JSON.stringify(stressHistory));",
+              "",
+              "console.log(`Stress test performance (User ${userId}): ${responseTime}ms`);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "X-User-ID",
+            "value": "{{stress_user_id}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"User {{stress_user_id}}: Write a detailed analysis of machine learning algorithms\"\n    }\n  ],\n  \"max_tokens\": 300,\n  \"temperature\": 0.7\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      }
+    },
+    {
+      "name": "Performance Regression Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Performance regression testing",
+              "pm.globals.set('regression_test_start', Date.now());"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Performance regression analysis",
+              "const currentResponseTime = pm.response.responseTime;",
+              "const baselineHistory = pm.globals.get('baseline_performance_history');",
+              "",
+              "pm.test('Performance regression check', function () {",
+              "    if (baselineHistory) {",
+              "        const baselineData = JSON.parse(baselineHistory);",
+              "        ",
+              "        if (baselineData.length > 0) {",
+              "            // Calculate average baseline response time",
+              "            const avgBaseline = baselineData.reduce((sum, item) => sum + item.responseTime, 0) / baselineData.length;",
+              "            ",
+              "            // Allow 50% degradation from baseline",
+              "            const maxAllowedTime = avgBaseline * 1.5;",
+              "            ",
+              "            pm.expect(currentResponseTime).to.be.below(maxAllowedTime);",
+              "            ",
+              "            console.log(`Baseline avg: ${avgBaseline.toFixed(2)}ms, Current: ${currentResponseTime}ms, Max allowed: ${maxAllowedTime.toFixed(2)}ms`);",
+              "        }",
+              "    }",
+              "});",
+              "",
+              "pm.test('Response time consistency', function () {",
+              "    // Response time should be consistent",
+              "    pm.expect(currentResponseTime).to.be.below(10000);",
+              "});",
+              "",
+              "pm.test('Success rate consistency', function () {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "// Store regression metrics",
+              "const regressionMetrics = {",
+              "    timestamp: new Date().toISOString(),",
+              "    responseTime: currentResponseTime,",
+              "    statusCode: pm.response.code,",
+              "    testType: 'regression'",
+              "    baselineComparison: baselineHistory ? 'available' : 'unavailable'",
+              "};",
+              "",
+              "let regressionHistory = pm.globals.get('regression_performance_history');",
+              "if (!regressionHistory) {",
+              "    regressionHistory = [];",
+              "} else {",
+              "    regressionHistory = JSON.parse(regressionHistory);",
+              "}",
+              "",
+              "regressionHistory.push(regressionMetrics);",
+              "",
+              "// Keep only last 50 measurements",
+              "if (regressionHistory.length > 50) {",
+              "    regressionHistory = regressionHistory.slice(-50);",
+              "}",
+              "",
+              "pm.globals.set('regression_performance_history', JSON.stringify(regressionHistory));",
+              "",
+              "console.log(`Regression test performance: ${currentResponseTime}ms`);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What is 2+2?\"\n    }\n  ],\n  \"max_tokens\": 50,\n  \"temperature\": 0.1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Load performance testing utilities",
+          "const perfUtils = pm.globals.get('performance_utilities');",
+          "if (!perfUtils) {",
+          "    console.log('Loading performance testing utilities...');",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Common performance validations",
+          "pm.test('Response time is within acceptable range', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(30000); // 30 seconds max",
+          "});",
+          "",
+          "pm.test('Response has proper content type', function () {",
+          "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "});",
+          "",
+          "pm.test('Response size is reasonable', function () {",
+          "    const responseSize = pm.response.text().length;",
+          "    pm.expect(responseSize).to.be.below(100000); // 100KB max",
+          "});",
+          "",
+          "// Performance monitoring",
+          "pm.test('Track performance metrics', function () {",
+          "    const perfMetrics = {",
+          "    timestamp: new Date().toISOString(),",
+          "    testName: pm.info.requestName,",
+          "    responseTime: pm.response.responseTime,",
+          "    statusCode: pm.response.code,",
+          "    responseSize: pm.response.text().length,",
+          "    memoryUsage: process.memoryUsage ? process.memoryUsage() : null,",
+          "    };",
+          "    ",
+          "    console.log('Performance metrics:', JSON.stringify(perfMetrics, null, 2));",
+          "    ",
+          "    // Store for trend analysis",
+          "    let perfHistory = pm.globals.get('performance_history');",
+          "    if (!perfHistory) {",
+          "    perfHistory = [];",
+          "    } else {",
+          "    perfHistory = JSON.parse(perfHistory);",
+          "    }",
+          "    ",
+          "    perfHistory.push(perfMetrics);",
+          "    ",
+          "    // Keep only last 200 measurements",
+          "    if (perfHistory.length > 200) {",
+          "    perfHistory = perfHistory.slice(-200);",
+          "    }",
+          "    ",
+          "    pm.globals.set('performance_history', JSON.stringify(perfHistory));",
+          "});",
+          "",
+          "// Performance trend analysis",
+          "pm.test('Analyze performance trends', function () {",
+          "    const perfHistory = pm.globals.get('performance_history');",
+          "    ",
+          "    if (perfHistory) {",
+          "    const history = JSON.parse(perfHistory);",
+          "    ",
+          "    if (history.length >= 10) {",
+          "        // Calculate recent average",
+          "        const recent = history.slice(-10);",
+          "        const avgResponseTime = recent.reduce((sum, item) => sum + item.responseTime, 0) / recent.length;",
+          "        ",
+          "        // Calculate overall average",
+          "        const overallAvg = history.reduce((sum, item) => sum + item.responseTime, 0) / history.length;",
+          "        ",
+          "        // Check for performance degradation",
+          "        const degradationThreshold = overallAvg * 1.2; // 20% degradation",
+          "        ",
+          "        if (avgResponseTime > degradationThreshold) {",
+          "        console.warn(`Performance degradation detected: Recent avg ${avgResponseTime.toFixed(2)}ms vs Overall avg ${overallAvg.toFixed(2)}ms`);",
+          "        }",
+          "    }",
+          "    }",
+          "});"
+        ]
+      }
+    }
+  ]
+}

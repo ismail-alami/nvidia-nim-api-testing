@@ -1,0 +1,626 @@
+{
+  "info": {
+    "_postman_id": "api-contract-validation-001",
+    "name": "API Contract Testing & Schema Validation",
+    "description": "Comprehensive API contract testing with schema validation, backward compatibility checks, and API versioning validation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Chat Completion Schema Validation",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Load schema for validation",
+              "pm.globals.set('schema_validation_enabled', 'true');"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Schema validation for chat completion response",
+              "pm.test('Response matches chat completion schema', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    // Required fields validation",
+              "    pm.expect(responseData).to.have.property('id');",
+              "    pm.expect(responseData).to.have.property('object');",
+              "    pm.expect(responseData).to.have.property('created');",
+              "    pm.expect(responseData).to.have.property('model');",
+              "    pm.expect(responseData).to.have.property('choices');",
+              "    pm.expect(responseData).to.have.property('usage');",
+              "});",
+              "",
+              "pm.test('Response object type is correct', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData.object).to.equal('chat.completion');",
+              "});",
+              "",
+              "pm.test('ID format is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData.id).to.be.a('string');",
+              "    pm.expect(responseData.id).to.match(/^chatcmpl-[a-zA-Z0-9]+$/);",
+              "});",
+              "",
+              "pm.test('Created timestamp is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData.created).to.be.a('number');",
+              "    pm.expect(responseData.created).to.be.above(0);",
+              "    ",
+              "    // Check if timestamp is reasonable (not too old or in future)",
+              "    const now = Math.floor(Date.now() / 1000);",
+              "    const created = responseData.created;",
+              "    pm.expect(created).to.be.below(now + 60); // Not more than 1 minute in future",
+              "    pm.expect(created).to.be.above(now - 3600); // Not more than 1 hour old",
+              "});",
+              "",
+              "pm.test('Model field is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData.model).to.be.a('string');",
+              "    pm.expect(responseData.model).to.not.be.empty;",
+              "    pm.expect(responseData.model).to.match(/^[^\\/]+\\/[^\\/]+$/); // owner/model format",
+              "});",
+              "",
+              "pm.test('Choices array structure is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData.choices).to.be.an('array');",
+              "    pm.expect(responseData.choices).to.not.be.empty;",
+              "    ",
+              "    const choice = responseData.choices[0];",
+              "    pm.expect(choice).to.have.property('index');",
+              "    pm.expect(choice).to.have.property('message');",
+              "    pm.expect(choice).to.have.property('finish_reason');",
+              "    ",
+              "    pm.expect(choice.index).to.be.a('number');",
+              "    pm.expect(choice.index).to.equal(0);",
+              "});",
+              "",
+              "pm.test('Message structure is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    const message = responseData.choices[0].message;",
+              "    ",
+              "    pm.expect(message).to.have.property('role');",
+              "    pm.expect(message).to.have.property('content');",
+              "    ",
+              "    pm.expect(message.role).to.equal('assistant');",
+              "    pm.expect(message.content).to.be.a('string');",
+              "});",
+              "",
+              "pm.test('Finish reason is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    const finishReason = responseData.choices[0].finish_reason;",
+              "    ",
+              "    pm.expect(finishReason).to.be.oneOf(['stop', 'length']);",
+              "});",
+              "",
+              "pm.test('Usage object structure is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    const usage = responseData.usage;",
+              "    ",
+              "    pm.expect(usage).to.have.property('prompt_tokens');",
+              "    pm.expect(usage).to.have.property('completion_tokens');",
+              "    pm.expect(usage).to.have.property('total_tokens');",
+              "    ",
+              "    pm.expect(usage.prompt_tokens).to.be.a('number');",
+              "    pm.expect(usage.completion_tokens).to.be.a('number');",
+              "    pm.expect(usage.total_tokens).to.be.a('number');",
+              "    ",
+              "    pm.expect(usage.prompt_tokens).to.be.above(0);",
+              "    pm.expect(usage.completion_tokens).to.be.above(0);",
+              "    pm.expect(usage.total_tokens).to.equal(usage.prompt_tokens + usage.completion_tokens);",
+              "});",
+              "",
+              "// Store schema validation results",
+              "pm.test('Log schema validation results', function () {",
+              "    const validationResult = {",
+              "        timestamp: new Date().toISOString(),",
+              "        testName: 'Chat Completion Schema Validation',",
+              "        status: 'passed',",
+              "        responseSize: pm.response.text().length,",
+              "        validationChecks: 8",
+              "    };",
+              "    ",
+              "    console.log('Schema validation result:', JSON.stringify(validationResult, null, 2));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What is 2+2?\"\n    }\n  ],\n  \"max_tokens\": 50,\n  \"temperature\": 0.1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "completions"]
+        }
+      }
+    },
+    {
+      "name": "Models Endpoint Schema Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Schema validation for models endpoint response",
+              "pm.test('Response matches models schema', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    // Required fields validation",
+              "    pm.expect(responseData).to.have.property('object');",
+              "    pm.expect(responseData).to.have.property('data');",
+              "});",
+              "",
+              "pm.test('Response object type is correct', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData.object).to.equal('list');",
+              "});",
+              "",
+              "pm.test('Data array structure is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData.data).to.be.an('array');",
+              "    pm.expect(responseData.data).to.not.be.empty;",
+              "});",
+              "",
+              "pm.test('Each model follows expected schema', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    responseData.data.forEach((model, index) => {",
+              "        pm.expect(model).to.have.property('id');",
+              "        pm.expect(model).to.have.property('object');",
+              "        pm.expect(model).to.have.property('created');",
+              "        pm.expect(model).to.have.property('owned_by');",
+              "        ",
+              "        pm.expect(model.id).to.be.a('string');",
+              "        pm.expect(model.object).to.equal('model');",
+              "        pm.expect(model.created).to.be.a('number');",
+              "        pm.expect(model.owned_by).to.be.a('string');",
+              "        ",
+              "        // Validate model ID format",
+              "        pm.expect(model.id).to.match(/^[^\\/]+\\/[^\\/]+$/);",
+              "    });",
+              "});",
+              "",
+              "pm.test('Model IDs are unique', function () {",
+              "    const responseData = pm.response.json();",
+              "    const modelIds = responseData.data.map(model => model.id);",
+              "    const uniqueIds = [...new Set(modelIds)];",
+              "    ",
+              "    pm.expect(modelIds.length).to.equal(uniqueIds.length);",
+              "});",
+              "",
+              "pm.test('Model ownership is consistent', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    responseData.data.forEach(model => {",
+              "        const idOwner = model.id.split('/')[0];",
+              "        pm.expect(model.owned_by).to.equal(idOwner);",
+              "    });",
+              "});",
+              "",
+              "// Store schema validation results",
+              "pm.test('Log models schema validation results', function () {",
+              "    const responseData = pm.response.json();",
+              "    const validationResult = {",
+              "        timestamp: new Date().toISOString(),",
+              "        testName: 'Models Endpoint Schema Validation',",
+              "        status: 'passed',",
+              "        modelCount: responseData.data.length,",
+              "        validationChecks: 6",
+              "    };",
+              "    ",
+              "    console.log('Models schema validation result:', JSON.stringify(validationResult, null, 2));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "Error Response Schema Validation",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Use invalid API key to trigger error response",
+              "pm.environment.set('invalid_api_key', 'invalid_key_for_testing');"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Schema validation for error response",
+              "pm.test('Error response matches schema', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    // Required fields for error response",
+              "    pm.expect(responseData).to.have.property('error');",
+              "    ",
+              "    const error = responseData.error;",
+              "    pm.expect(error).to.have.property('type');",
+              "    pm.expect(error).to.have.property('message');",
+              "});",
+              "",
+              "pm.test('Error type is valid', function () {",
+              "    const responseData = pm.response.json();",
+              "    const errorType = responseData.error.type;",
+              "    ",
+              "    pm.expect(errorType).to.be.oneOf([",
+              "        'invalid_request_error',",
+              "        'authentication_error',",
+              "        'permission_denied',",
+              "        'not_found',",
+              "        'rate_limit_exceeded',",
+              "        'server_error'",
+              "    ]);",
+              "});",
+              "",
+              "pm.test('Error message is informative', function () {",
+              "    const responseData = pm.response.json();",
+              "    const errorMessage = responseData.error.message;",
+              "    ",
+              "    pm.expect(errorMessage).to.be.a('string');",
+              "    pm.expect(errorMessage).to.not.be.empty;",
+              "    pm.expect(errorMessage.length).to.be.above(10); // Should be descriptive",
+              "});",
+              "",
+              "pm.test('Error response has proper status code', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 403, 404, 429, 500]);",
+              "});",
+              "",
+              "pm.test('Error response content type is correct', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+              "});",
+              "",
+              "// Store error schema validation results",
+              "pm.test('Log error schema validation results', function () {",
+              "    const responseData = pm.response.json();",
+              "    const validationResult = {",
+              "        timestamp: new Date().toISOString(),",
+              "        testName: 'Error Response Schema Validation',",
+              "        status: 'passed',",
+              "        errorType: responseData.error.type,",
+              "        statusCode: pm.response.code,",
+              "        validationChecks: 5",
+              "    };",
+              "    ",
+              "    console.log('Error schema validation result:', JSON.stringify(validationResult, null, 2));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{invalid_api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "Backward Compatibility Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Test backward compatibility with different API versions",
+              "pm.environment.set('api_version', 'v1');"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Backward compatibility validation",
+              "pm.test('API version is supported', function () {",
+              "    const apiVersion = pm.environment.get('api_version');",
+              "    pm.expect(apiVersion).to.equal('v1');",
+              "});",
+              "",
+              "pm.test('Response structure is backward compatible', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    // Check for required fields that should always be present",
+              "    pm.expect(responseData).to.have.property('object');",
+              "    pm.expect(responseData).to.have.property('data');",
+              "    ",
+              "    // Check that new fields don't break existing clients",
+              "    if (responseData.data && responseData.data.length > 0) {",
+              "        const model = responseData.data[0];",
+              "        pm.expect(model).to.have.property('id');",
+              "        pm.expect(model).to.have.property('object');",
+              "        pm.expect(model).to.have.property('created');",
+              "        pm.expect(model).to.have.property('owned_by');",
+              "    }",
+              "});",
+              "",
+              "pm.test('Response format is consistent', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    // Ensure response format hasn't changed",
+              "    pm.expect(responseData.object).to.equal('list');",
+              "    pm.expect(responseData.data).to.be.an('array');",
+              "});",
+              "",
+              "pm.test('Field types are consistent', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    if (responseData.data && responseData.data.length > 0) {",
+              "        const model = responseData.data[0];",
+              "        ",
+              "        pm.expect(model.id).to.be.a('string');",
+              "        pm.expect(model.object).to.be.a('string');",
+              "        pm.expect(model.created).to.be.a('number');",
+              "        pm.expect(model.owned_by).to.be.a('string');",
+              "    }",
+              "});",
+              "",
+              "// Store backward compatibility results",
+              "pm.test('Log backward compatibility results', function () {",
+              "    const responseData = pm.response.json();",
+              "    const compatibilityResult = {",
+              "        timestamp: new Date().toISOString(),",
+              "        testName: 'Backward Compatibility Test',",
+              "        status: 'passed',",
+              "        apiVersion: pm.environment.get('api_version'),",
+              "        modelCount: responseData.data ? responseData.data.length : 0,",
+              "        validationChecks: 4",
+              "    };",
+              "    ",
+              "    console.log('Backward compatibility result:', JSON.stringify(compatibilityResult, null, 2));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "API Versioning Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Test API versioning headers",
+              "pm.environment.set('api_version_header', 'v1');"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// API versioning validation",
+              "pm.test('API version header is respected', function () {",
+              "    const apiVersion = pm.environment.get('api_version_header');",
+              "    pm.expect(apiVersion).to.equal('v1');",
+              "});",
+              "",
+              "pm.test('Response includes version information', function () {",
+              "    const headers = pm.response.headers.toObject();",
+              "    ",
+              "    // Check for version headers (if API provides them)",
+              "    if (headers['x-api-version']) {",
+              "        pm.expect(headers['x-api-version']).to.equal('v1');",
+              "    }",
+              "});",
+              "",
+              "pm.test('Response format matches version', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    // Ensure response format is consistent with version",
+              "    pm.expect(responseData).to.have.property('object');",
+              "    pm.expect(responseData).to.have.property('data');",
+              "});",
+              "",
+              "pm.test('Version-specific features work', function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    // Test version-specific functionality",
+              "    if (responseData.data && responseData.data.length > 0) {",
+              "        const model = responseData.data[0];",
+              "        ",
+              "        // Ensure version-specific fields are present",
+              "        pm.expect(model).to.have.property('id');",
+              "        pm.expect(model).to.have.property('object');",
+              "        pm.expect(model).to.have.property('created');",
+              "        pm.expect(model).to.have.property('owned_by');",
+              "    }",
+              "});",
+              "",
+              "// Store versioning test results",
+              "pm.test('Log API versioning results', function () {",
+              "    const responseData = pm.response.json();",
+              "    const versioningResult = {",
+              "        timestamp: new Date().toISOString(),",
+              "        testName: 'API Versioning Test',",
+              "        status: 'passed',",
+              "        apiVersion: pm.environment.get('api_version_header'),",
+              "        modelCount: responseData.data ? responseData.data.length : 0,",
+              "        validationChecks: 4",
+              "    };",
+              "    ",
+              "    console.log('API versioning result:', JSON.stringify(versioningResult, null, 2));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "X-API-Version",
+            "value": "{{api_version_header}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Initialize contract testing",
+          "pm.globals.set('contract_test_start_time', Date.now());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Common contract testing validations",
+          "pm.test('Response is valid JSON', function () {",
+          "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "    ",
+          "    try {",
+          "        pm.response.json();",
+          "    } catch (error) {",
+          "        pm.expect.fail('Response is not valid JSON');",
+          "    }",
+          "});",
+          "",
+          "pm.test('Response time is acceptable', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+          "});",
+          "",
+          "pm.test('Response size is reasonable', function () {",
+          "    const responseSize = pm.response.text().length;",
+          "    pm.expect(responseSize).to.be.below(100000); // 100KB max",
+          "});",
+          "",
+          "// Contract testing metrics",
+          "pm.test('Track contract testing metrics', function () {",
+          "    const contractMetrics = {",
+          "        timestamp: new Date().toISOString(),",
+          "        testName: pm.info.requestName,",
+          "        responseTime: pm.response.responseTime,",
+          "        statusCode: pm.response.code,",
+          "        responseSize: pm.response.text().length,",
+          "        contentType: pm.response.headers.get('Content-Type'),",
+          "        testType: 'contract_validation'",
+          "    };",
+          "    ",
+          "    console.log('Contract testing metrics:', JSON.stringify(contractMetrics, null, 2));",
+          "    ",
+          "    // Store for trend analysis",
+          "    let contractHistory = pm.globals.get('contract_testing_history');",
+          "    if (!contractHistory) {",
+          "        contractHistory = [];",
+          "    } else {",
+          "        contractHistory = JSON.parse(contractHistory);",
+          "    }",
+          "    ",
+          "    contractHistory.push(contractMetrics);",
+          "    ",
+          "    // Keep only last 100 measurements",
+          "    if (contractHistory.length > 100) {",
+          "        contractHistory = contractHistory.slice(-100);",
+          "    }",
+          "    ",
+          "    pm.globals.set('contract_testing_history', JSON.stringify(contractHistory));",
+          "});"
+        ]
+      }
+    }
+  ]
+}

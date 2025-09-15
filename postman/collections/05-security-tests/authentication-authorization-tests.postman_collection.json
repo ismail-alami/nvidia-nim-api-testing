@@ -1,0 +1,470 @@
+{
+  "info": {
+    "_postman_id": "auth-security-tests-001",
+    "name": "Authentication & Authorization Security Tests",
+    "description": "Comprehensive security testing for authentication, authorization, and access control mechanisms. Tests various attack vectors and security boundaries.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25571454"
+  },
+  "item": [
+    {
+      "name": "Valid Authentication Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Test with valid API key",
+              "pm.environment.set('test_api_key', pm.environment.get('api_key'));"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Valid authentication succeeds', function () {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "pm.test('Response contains expected data', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData).to.have.property('data');",
+              "    pm.expect(responseData.data).to.be.an('array');",
+              "});",
+              "",
+              "pm.test('No sensitive data in response headers', function () {",
+              "    const headers = pm.response.headers.toObject();",
+              "    ",
+              "    // Check for common sensitive headers that shouldn't be exposed",
+              "    pm.expect(headers).to.not.have.property('x-api-key');",
+              "    pm.expect(headers).to.not.have.property('authorization');",
+              "    pm.expect(headers).to.not.have.property('x-auth-token');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{test_api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "Invalid API Key Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Test with invalid API key",
+              "pm.environment.set('invalid_api_key', 'invalid_key_12345');"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Invalid API key returns 401', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
+              "});",
+              "",
+              "pm.test('Error response has proper structure', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData).to.have.property('error');",
+              "    pm.expect(responseData.error).to.have.property('type');",
+              "    pm.expect(responseData.error.type).to.equal('invalid_request_error');",
+              "});",
+              "",
+              "pm.test('No sensitive information in error response', function () {",
+              "    const responseText = pm.response.text();",
+              "    ",
+              "    // Ensure no internal system information is leaked",
+              "    pm.expect(responseText).to.not.include('stack trace');",
+              "    pm.expect(responseText).to.not.include('internal error');",
+              "    pm.expect(responseText).to.not.include('database');",
+              "});",
+              "",
+              "pm.test('Response time is reasonable for auth failure', function () {",
+              "    // Auth failures should be fast to prevent timing attacks",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{invalid_api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "Missing Authorization Header Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Missing authorization returns 401', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
+              "});",
+              "",
+              "pm.test('Error message is informative but not verbose', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData.error.message).to.include('authorization');",
+              "    pm.expect(responseData.error.message).to.not.include('internal');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "Malformed Authorization Header Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Test various malformed authorization headers",
+              "const malformedHeaders = [",
+              "    'Bearer',",
+              "    'Bearer ',",
+              "    'Basic {{api_key}}',",
+              "    '{{api_key}}',",
+              "    'Bearer invalid_format_with_spaces',",
+              "    'Bearer {{api_key}} extra_data'",
+              "];",
+              "",
+              "const randomHeader = malformedHeaders[Math.floor(Math.random() * malformedHeaders.length)];",
+              "pm.environment.set('malformed_auth_header', randomHeader);"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Malformed authorization returns 401', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
+              "});",
+              "",
+              "pm.test('Error response is consistent', function () {",
+              "    const responseData = pm.response.json();",
+              "    pm.expect(responseData).to.have.property('error');",
+              "    pm.expect(responseData.error).to.have.property('type');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{malformed_auth_header}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "API Key Injection Attack Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Test SQL injection in API key",
+              "const maliciousApiKeys = [",
+              "    \"'; DROP TABLE users; --\",",
+              "    \"' OR '1'='1\",",
+              "    \"{{api_key}}'; SELECT * FROM users; --\",",
+              "    \"{{api_key}}\" + String.fromCharCode(0) + \"admin\",",
+              "    \"{{api_key}}\" + \"\\x00\" + \"admin\"",
+              "];",
+              "",
+              "const randomMaliciousKey = maliciousApiKeys[Math.floor(Math.random() * maliciousApiKeys.length)];",
+              "pm.environment.set('malicious_api_key', randomMaliciousKey);"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Malicious API key is rejected', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
+              "});",
+              "",
+              "pm.test('No SQL injection vulnerability', function () {",
+              "    const responseText = pm.response.text();",
+              "    pm.expect(responseText).to.not.include('syntax error');",
+              "    pm.expect(responseText).to.not.include('mysql');",
+              "    pm.expect(responseText).to.not.include('postgresql');",
+              "});",
+              "",
+              "pm.test('System remains stable after attack', function () {",
+              "    // Verify system didn't crash or return 500",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "    pm.expect(pm.response.code).to.not.equal(502);",
+              "    pm.expect(pm.response.code).to.not.equal(503);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{malicious_api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "Rate Limiting Security Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Test rate limiting behavior",
+              "pm.environment.set('rate_limit_test_start', Date.now().toString());"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Rate limiting is enforced', function () {",
+              "    if (pm.response.code === 429) {",
+              "        pm.expect(pm.response.headers.get('Retry-After')).to.exist;",
+              "        pm.expect(pm.response.headers.get('X-RateLimit-Remaining')).to.exist;",
+              "    }",
+              "});",
+              "",
+              "pm.test('Rate limit headers are present', function () {",
+              "    const headers = pm.response.headers.toObject();",
+              "    ",
+              "    if (pm.response.code === 200) {",
+              "        pm.expect(headers).to.have.property('x-ratelimit-limit');",
+              "        pm.expect(headers).to.have.property('x-ratelimit-remaining');",
+              "        pm.expect(headers).to.have.property('x-ratelimit-reset');",
+              "    }",
+              "});",
+              "",
+              "pm.test('Rate limit response is reasonable', function () {",
+              "    if (pm.response.code === 429) {",
+              "        const retryAfter = pm.response.headers.get('Retry-After');",
+              "        const retrySeconds = parseInt(retryAfter);",
+              "        ",
+              "        // Retry after should be reasonable (not too long)",
+              "        pm.expect(retrySeconds).to.be.below(3600); // Less than 1 hour",
+              "        pm.expect(retrySeconds).to.be.above(0);",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    },
+    {
+      "name": "Session Hijacking Prevention Test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Test session security by making multiple requests",
+              "const requestId = Math.random().toString(36).substring(7);",
+              "pm.environment.set('session_test_id', requestId);"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Session is stateless', function () {",
+              "    // API should not rely on server-side sessions",
+              "    const headers = pm.response.headers.toObject();",
+              "    ",
+              "    // No session cookies should be set",
+              "    pm.expect(headers).to.not.have.property('set-cookie');",
+              "});",
+              "",
+              "pm.test('No session tokens in response', function () {",
+              "    const responseText = pm.response.text();",
+              "    ",
+              "    // No session-related tokens should be returned",
+              "    pm.expect(responseText).to.not.include('session');",
+              "    pm.expect(responseText).to.not.include('jsessionid');",
+              "    pm.expect(responseText).to.not.include('phpsessid');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": ["{{base_url}}"],
+          "path": ["models"]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Load security testing utilities",
+          "const securityUtils = pm.globals.get('security_utilities');",
+          "if (!securityUtils) {",
+          "    console.log('Loading security utilities...');",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Common security validations",
+          "pm.test('Response time is reasonable', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+          "});",
+          "",
+          "pm.test('No sensitive headers exposed', function () {",
+          "    const headers = pm.response.headers.toObject();",
+          "    ",
+          "    // Check for common security headers",
+          "    const sensitiveHeaders = [",
+          "        'x-powered-by',",
+          "        'server',",
+          "        'x-aspnet-version',",
+          "        'x-aspnetmvc-version'",
+          "    ];",
+          "    ",
+          "    sensitiveHeaders.forEach(header => {",
+          "        pm.expect(headers).to.not.have.property(header);",
+          "    });",
+          "});",
+          "",
+          "pm.test('Security headers are present', function () {",
+          "    const headers = pm.response.headers.toObject();",
+          "    ",
+          "    // Check for security headers",
+          "    if (pm.response.code === 200) {",
+          "        pm.expect(headers).to.have.property('content-type');",
+          "        ",
+          "        // Optional security headers (may not be present)",
+          "        // pm.expect(headers).to.have.property('x-content-type-options');",
+          "        // pm.expect(headers).to.have.property('x-frame-options');",
+          "    }",
+          "});",
+          "",
+          "// Log security test results",
+          "pm.test('Log security test execution', function () {",
+          "    const testResult = {",
+          "        timestamp: new Date().toISOString(),",
+          "        testName: pm.info.requestName,",
+          "        statusCode: pm.response.code,",
+          "        responseTime: pm.response.responseTime,",
+          "        securityHeaders: Object.keys(pm.response.headers.toObject())",
+          "    };",
+          "    ",
+          "    console.log('Security test result:', JSON.stringify(testResult, null, 2));",
+          "});"
+        ]
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 A testing framework I built for NVIDIA's NIM API endpoints. Started this as a weekend experiment and it kind of grew into something bigger.
 
-**Note**: This project took way longer than I expected because I kept running into weird API quirks. The debugging stories in the docs are all real - I actually hit these issues and had to figure them out.
+**Note**: This project took way longer than I expected because I kept running into weird API quirks. The debugging stories in the docs explain all the issues I had to figure out.
 
 ## What's in here
 

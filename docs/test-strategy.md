@@ -244,7 +244,7 @@ I keep some manual testing for exploratory scenarios and edge cases that are har
 
 4. **Deployment Validation**
    - Environment-specific testing
-   - Production readiness validation
+   - API readiness validation
 
 ### Test Reporting
 
@@ -290,7 +290,6 @@ I keep some manual testing for exploratory scenarios and edge cases that are har
 - **Weekly**: Review test results and update test data
 - **Monthly**: Performance analysis and optimization
 - **Quarterly**: Security assessment and updates
-- **Annually**: Complete framework review and modernization
 
 ### Test Data Updates
 
@@ -298,6 +297,8 @@ I keep some manual testing for exploratory scenarios and edge cases that are har
 - **New Features**: Add tests for new functionality
 - **Bug Fixes**: Update tests for resolved issues
 - **Performance Improvements**: Adjust performance benchmarks
+
+See `docs/maintenance-guide.md` for specific maintenance tasks and commands.
 
 ## Success Metrics
 

@@ -34,8 +34,6 @@ npm run playwright:test:api
 # Performance tests
 npm run playwright:test:performance
 
-# Functional tests
-npm run playwright:test:functional
 ```
 
 ### Run tests with UI
@@ -54,9 +52,7 @@ npm run playwright:report
 
 - `api/` - Core API functionality tests
 - `smoke/` - Quick health checks and connectivity tests
-- `functional/` - Feature-specific tests
 - `performance/` - Load testing and performance validation
-- `security/` - Security and vulnerability tests
 
 ## Environment Variables
 
@@ -64,7 +60,7 @@ Required environment variables:
 
 - `NVIDIA_API_KEY_DEV` - Your NVIDIA API key
 - `BASE_URL` - API base URL (defaults to https://integrate.api.nvidia.com/v1)
-- `DEFAULT_MODEL` - Default model to use for tests
+- `NVIDIA_TEST_MODEL_ID_DEV` - Test model to use for tests
 
 ## Test Features
 

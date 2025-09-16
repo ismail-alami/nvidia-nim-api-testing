@@ -25,14 +25,7 @@ if (majorVersion < 14) {
 console.log("Node.js version looks good:", nodeVersion);
 
 // Create necessary directories
-const directories = [
-  "reports/html",
-  "reports/json",
-  "reports/junit",
-  "test-data/fixtures",
-  "test-data/json/sample-requests",
-  "test-data/json/expected-responses",
-];
+const directories = ["reports/html", "reports/json", "reports/junit"];
 
 directories.forEach((dir) => {
   const dirPath = path.join(__dirname, "..", dir);
@@ -57,11 +50,9 @@ const envTemplate = `# NVIDIA NIM API Testing Environment Variables
 
 # API Configuration
 NVIDIA_API_KEY_DEV=your_dev_api_key_here
-NVIDIA_API_KEY_STAGING=your_staging_api_key_here
-NVIDIA_API_KEY_PROD=your_prod_api_key_here
 
 # Test Configuration
-DEFAULT_MODEL=meta/llama-4-maverick-17b-128e-instruct
+NVIDIA_TEST_MODEL_ID_DEV=abacusai/dracarys-llama-3.1-70b-instruct
 BASE_URL=https://integrate.api.nvidia.com/v1/
 
 # Performance Thresholds

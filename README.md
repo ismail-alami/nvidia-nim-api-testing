@@ -15,7 +15,7 @@ This covers the main testing scenarios I've run into when working with AI APIs:
 - **Security Tests**: Trying to break in (ethically) and see what happens
 - **Contract Tests**: Making sure the API responses match what we expect
 - **Data-Driven Tests**: CSV files with a bunch of test scenarios
-- **Production Monitoring**: Keeping an eye on things when they're live
+- **Performance Monitoring**: Keeping an eye on API performance
 
 ## Project Structure
 
@@ -30,12 +30,14 @@ nvidia-nim-api-testing/
 │   │   ├── 03-negative-tests/
 │   │   ├── 04-performance-tests/
 │   │   ├── 05-security-tests/
+│   │   ├── 06-contract-tests/
 │   │   └── 06-data-driven-tests/
-│   ├── environments/         # Different environment configs
+│   ├── environments/         # Environment configs
 │   └── globals/
-├── test-data/               # CSV files and test fixtures
+├── test-data/               # CSV files
 ├── scripts/                 # Setup and data generation scripts
 ├── reports/                 # Test results go here
+├── tests/                   # Playwright tests
 └── docs/                    # Additional documentation
 ```
 
@@ -132,11 +134,8 @@ npm run test:ci
 ### Some Extra Stuff I Added
 
 ```bash
-# Keep an eye on performance
+# Monitor API performance
 npm run monitor:performance
-
-# Monitor production (if you're brave enough)
-npm run monitor:production
 
 # Generate reports
 npm run report:generate
@@ -181,17 +180,14 @@ The `.env` file should look like this:
 ```env
 # API Configuration
 NVIDIA_API_KEY_DEV=your_dev_api_key_here
-NVIDIA_API_KEY_STAGING=your_staging_api_key_here
-NVIDIA_API_KEY_PROD=your_prod_api_key_here
-
-# Test Configuration
-DEFAULT_MODEL=meta/llama-4-maverick-17b-128e-instruct
+NVIDIA_TEST_MODEL_ID_DEV=abacusai/dracarys-llama-3.1-70b-instruct // or any other testable model from  NVIDIA NIM APIs
 BASE_URL=https://integrate.api.nvidia.com/v1/
 
 # Performance Thresholds
 MAX_RESPONSE_TIME=10000
 MAX_PAYLOAD_SIZE=50000
 MIN_SUCCESS_RATE=95
+
 ```
 
 ## Test Data
@@ -316,8 +312,9 @@ After spending way too much time testing this API, here are the actual issues I 
 If something's broken:
 
 1. Check the troubleshooting section above
-2. Look through existing issues
-3. Create a new issue with details
+2. Look at `docs/maintenance-guide.md` for common issues
+3. Look through existing issues
+4. Create a new issue with details
 
 ---
 

@@ -61,15 +61,6 @@ module.exports = defineConfig({
       },
     },
     {
-      name: "functional-tests",
-      testMatch: "**/functional/**/*.spec.js",
-      use: {
-        baseURL: (
-          process.env.BASE_URL || "https://integrate.api.nvidia.com/v1"
-        ).replace(/\/$/, ""),
-      },
-    },
-    {
       name: "performance-tests",
       testMatch: "**/performance/**/*.spec.js",
       use: {
@@ -78,14 +69,5 @@ module.exports = defineConfig({
         ).replace(/\/$/, ""),
       },
     },
-    {
-      name: "security-tests",
-      testMatch: "**/security/**/*.spec.js",
-      use: {
-        baseURL: (
-          process.env.BASE_URL || "https://integrate.api.nvidia.com/v1"
-        ).replace(/\/$/, ""),
-      },
-    },
   ],
-
+});

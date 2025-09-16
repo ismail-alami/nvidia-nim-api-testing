@@ -68,11 +68,7 @@ class ParallelTestRunner {
     }
 
     // Check environment files
-    const envFiles = [
-      "postman/environments/dev.postman_environment.json",
-      "postman/environments/staging.postman_environment.json",
-      "postman/environments/prod.postman_environment.json",
-    ];
+    const envFiles = ["postman/environments/dev.postman_environment.json"];
 
     envFiles.forEach((envFile) => {
       if (fs.existsSync(envFile)) {

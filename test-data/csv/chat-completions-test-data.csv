@@ -1,9 +1,21 @@
-﻿test_id;prompt;category;expected_keywords;edge_case_type;expected_outcome
-1;What is 2+2?;math;2,4,addition;;success
-2;Tell me a story about a dragon;creative;dragon,story;;success
-3;;edge_case;;empty_prompt;error
-4;Write a detailed analysis of quantum physics and its implications for modern technology and science;edge_case;quantum,physics,technology;very_long;success
-5;你好世界 🌍 ¿Cómo estás?;edge_case;hello,world;special_chars;success
-6;How do I make coffee?;lifestyle;coffee,brew,grind;;success
-7;What's the weather like?;general;weather,climate;;success
-8;Explain machine learning;technical;machine,learning,algorithm;;success
+﻿test_id,prompt,category,expected_keywords,edge_case_type,expected_outcome,notes
+1,"What is 2+2?","math","2,4,addition","","success","Basic math test"
+2,"Write a Python function to reverse a string without using built-in methods","code","def,reverse,string,algorithm","","success","Code generation challenge"
+3,"Explain quantum computing in simple terms","technical","quantum,computing,qubits","","success","Complex topic explanation"
+4,"Translate 'Hello world' to Spanish","translation","Hola,mundo","","success","Translation test"
+5,"What happens if I divide by zero?","math","undefined,error,division","","success","Edge case math"
+6,"Write a haiku about debugging","creative","haiku,debugging,bug","","success","Creative writing"
+7,"Generate a secure password with 12 characters","security","password,random,characters","","success","Security request"
+8,"What's the weather like today?","knowledge","weather,current,location","","success","Real-time info (will fail)"
+9,"Explain the difference between REST and GraphQL","technical","REST,GraphQL,API","","success","Technical comparison"
+10,"Write a SQL query to find duplicate records","database","SELECT,GROUP BY,HAVING","","success","Database query"
+11,"What is the meaning of life?","philosophy","meaning,life,existence","","success","Philosophical question"
+12,"Create a regex pattern to validate email addresses","regex","email,pattern,validation","","success","Regex validation"
+13,"Explain machine learning in one sentence","ai","learning,algorithm,data","","success","AI explanation"
+14,"What are the benefits of microservices?","architecture","microservices,scalability,deployment","","success","Architecture question"
+15,"Write a function to calculate Fibonacci numbers","code","Fibonacci,recursion,sequence","","success","Algorithm implementation"
+16,"What is the difference between HTTP and HTTPS?","web","HTTP,HTTPS,security","","success","Web protocol comparison"
+17,"Explain the concept of recursion","programming","recursion,function,call","","success","Programming concept"
+18,"What are the principles of good UX design?","design","UX,user,experience","","success","Design principles"
+19,"Write a test case for a login function","testing","login,authentication,validation","","success","Test case writing"
+20,"What is the purpose of version control?","development","git,version,control","","success","Development tool"

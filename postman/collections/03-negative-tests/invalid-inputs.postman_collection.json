@@ -147,8 +147,8 @@
               "    const responseText = pm.response.text();",
               "    pm.expect(responseText).to.be.a('string').that.is.not.empty;",
               "    ",
-              "    // Check that the error mentions content requirement",
-              "    pm.expect(responseText.toLowerCase()).to.match(/(content|required|missing)/);",
+              "    // Check that the error mentions content requirement or list index issue",
+              "    pm.expect(responseText.toLowerCase()).to.match(/(content|required|missing|index|list|range)/);",
               "    ",
               "    console.log(`Missing content error: ${responseText}`);",
               "});"

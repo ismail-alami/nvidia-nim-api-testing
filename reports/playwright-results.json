@@ -1,0 +1,848 @@
+{
+  "config": {
+    "configFile": "C:\\work\\nvidia-nim-api-testing\\playwright.config.js",
+    "rootDir": "C:/work/nvidia-nim-api-testing/tests",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "reports/playwright-html"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/playwright-results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "reports/playwright-results.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/work/nvidia-nim-api-testing/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api-tests",
+        "name": "api-tests",
+        "testDir": "C:/work/nvidia-nim-api-testing/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/api/**/*.spec.js"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/work/nvidia-nim-api-testing/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "smoke-tests",
+        "name": "smoke-tests",
+        "testDir": "C:/work/nvidia-nim-api-testing/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/smoke/**/*.spec.js"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/work/nvidia-nim-api-testing/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "functional-tests",
+        "name": "functional-tests",
+        "testDir": "C:/work/nvidia-nim-api-testing/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/functional/**/*.spec.js"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/work/nvidia-nim-api-testing/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "performance-tests",
+        "name": "performance-tests",
+        "testDir": "C:/work/nvidia-nim-api-testing/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/performance/**/*.spec.js"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/work/nvidia-nim-api-testing/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "security-tests",
+        "name": "security-tests",
+        "testDir": "C:/work/nvidia-nim-api-testing/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/security/**/*.spec.js"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "3way",
+    "version": "1.55.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\chat-completions.spec.js",
+      "file": "api/chat-completions.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "NVIDIA NIM API - Chat Completions",
+          "file": "api/chat-completions.spec.js",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Basic chat completion works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api-tests",
+                  "projectName": "api-tests",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 590,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Response: The answer to 2 + 2 is 4.\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:49.635Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25c19f6b4d1403784854-ecd3aa9f7ef37af6c106",
+              "file": "api/chat-completions.spec.js",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "System prompt is respected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api-tests",
+                  "projectName": "api-tests",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 821,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "System prompt response: To find the product of 5 and 7, we simply multiply the two numbers together.\n\nStep 1: 5 * 7 = ?\n\nStep 2: Multiply 5 by 7: 5 * 7 = 35\n\nTherefore, 5 * 7 = 35.\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:50.249Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25c19f6b4d1403784854-a7d4234c7e26e4a2b5e6",
+              "file": "api/chat-completions.spec.js",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "Multi-turn conversation maintains context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api-tests",
+                  "projectName": "api-tests",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 367,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "✅ Context preserved\n"
+                        },
+                        {
+                          "text": "Context test response: Your name is John.\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:51.086Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25c19f6b4d1403784854-378bf203b9251f44df01",
+              "file": "api/chat-completions.spec.js",
+              "line": 100,
+              "column": 3
+            },
+            {
+              "title": "Temperature setting affects response creativity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api-tests",
+                  "projectName": "api-tests",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 421,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Low temperature response: The answer to 2 + 2 is 4.\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:51.468Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25c19f6b4d1403784854-94e458aeae047545f4e0",
+              "file": "api/chat-completions.spec.js",
+              "line": 139,
+              "column": 3
+            },
+            {
+              "title": "Handles invalid model gracefully",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api-tests",
+                  "projectName": "api-tests",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 71,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Error response: 404 page not found\n\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:51.902Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25c19f6b4d1403784854-4e8b7b4da5b61e3a45cd",
+              "file": "api/chat-completions.spec.js",
+              "line": 166,
+              "column": 3
+            },
+            {
+              "title": "Handles missing API key",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api-tests",
+                  "projectName": "api-tests",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 73,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Auth error response: Authentication failed\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:51.983Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25c19f6b4d1403784854-f0fa89f2c41a868b5c68",
+              "file": "api/chat-completions.spec.js",
+              "line": 190,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke\\api-health.spec.js",
+      "file": "smoke/api-health.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "NVIDIA NIM API - Smoke Tests",
+          "file": "smoke/api-health.spec.js",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "API is accessible and returns models",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "smoke-tests",
+                  "projectName": "smoke-tests",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 225,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Found 160 models\n"
+                        },
+                        {
+                          "text": "First model: 01-ai/yi-large\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:52.762Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "deeb49cfd9f94259fb3c-8d9c18c2d75e54a983d6",
+              "file": "smoke/api-health.spec.js",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "Response time is acceptable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "smoke-tests",
+                  "projectName": "smoke-tests",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 75,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Response time: 66ms\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:53.011Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "deeb49cfd9f94259fb3c-54522d62bbe384d8fde1",
+              "file": "smoke/api-health.spec.js",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "Response has correct content type",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "smoke-tests",
+                  "projectName": "smoke-tests",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 73,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:53.101Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "deeb49cfd9f94259fb3c-d81b6cad1dd1d2cb247d",
+              "file": "smoke/api-health.spec.js",
+              "line": 65,
+              "column": 3
+            },
+            {
+              "title": "Authentication works with valid key",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "smoke-tests",
+                  "projectName": "smoke-tests",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 70,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:53.185Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "deeb49cfd9f94259fb3c-134600c7405632e2e3c3",
+              "file": "smoke/api-health.spec.js",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "Authentication fails with invalid key",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "smoke-tests",
+                  "projectName": "smoke-tests",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 72,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Auth error: Authentication failed\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:53.266Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "deeb49cfd9f94259fb3c-53d93b6400de3f5e5bc5",
+              "file": "smoke/api-health.spec.js",
+              "line": 88,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "performance\\load-testing.spec.js",
+      "file": "performance/load-testing.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "NVIDIA NIM API - Performance Tests",
+          "file": "performance/load-testing.spec.js",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Handles concurrent requests",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "performance-tests",
+                  "projectName": "performance-tests",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 656,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at forEach (C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js:56:33)\n    at C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js:55:15",
+                        "location": {
+                          "file": "C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js",
+                          "column": 33,
+                          "line": 56
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 54 |\u001b[39m     \u001b[90m// Check all requests succeeded\u001b[39m\n \u001b[90m 55 |\u001b[39m     responses\u001b[33m.\u001b[39mforEach((response\u001b[33m,\u001b[39m index) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 56 |\u001b[39m       expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 57 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\n \u001b[90m 58 |\u001b[39m         \u001b[32m`Request ${index + 1} completed with status ${response.status()}`\u001b[39m\n \u001b[90m 59 |\u001b[39m       )\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js",
+                            "column": 33,
+                            "line": 56
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n\u001b[0m \u001b[90m 54 |\u001b[39m     \u001b[90m// Check all requests succeeded\u001b[39m\n \u001b[90m 55 |\u001b[39m     responses\u001b[33m.\u001b[39mforEach((response\u001b[33m,\u001b[39m index) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 56 |\u001b[39m       expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 57 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\n \u001b[90m 58 |\u001b[39m         \u001b[32m`Request ${index + 1} completed with status ${response.status()}`\u001b[39m\n \u001b[90m 59 |\u001b[39m       )\u001b[33m;\u001b[39m\u001b[0m\n\u001b[2m    at forEach (C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js:56:33)\u001b[22m\n\u001b[2m    at C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js:55:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "Request 1 completed with status 200\n"
+                        },
+                        {
+                          "text": "Request 2 completed with status 200\n"
+                        },
+                        {
+                          "text": "Request 3 completed with status 200\n"
+                        },
+                        {
+                          "text": "Request 4 completed with status 200\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:54.114Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js",
+                        "column": 33,
+                        "line": 56
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a7db914e49a54fa3e285-e8421b50e1fa6646f5e4",
+              "file": "performance/load-testing.spec.js",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "Handles large payload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "performance-tests",
+                  "projectName": "performance-tests",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1308,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Large payload response time: 1289ms\n"
+                        },
+                        {
+                          "text": "Response size: 1149 bytes\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:55.552Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7db914e49a54fa3e285-53d054688be3c148565a",
+              "file": "performance/load-testing.spec.js",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "Response time varies by prompt complexity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "performance-tests",
+                  "projectName": "performance-tests",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5258,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\"Hi...\" took 390ms\n"
+                        },
+                        {
+                          "text": "\"What is 2+2?...\" took 409ms\n"
+                        },
+                        {
+                          "text": "\"Write a Python function to rev...\" took 716ms\n"
+                        },
+                        {
+                          "text": "\"Explain quantum computing in d...\" took 708ms\n"
+                        },
+                        {
+                          "text": "\nPerformance Summary:\n"
+                        },
+                        {
+                          "text": "Hi...: 390ms\n"
+                        },
+                        {
+                          "text": "What is 2+2?...: 409ms\n"
+                        },
+                        {
+                          "text": "Write a Python function to rev...: 716ms\n"
+                        },
+                        {
+                          "text": "Explain quantum computing in d...: 708ms\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:29:56.882Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7db914e49a54fa3e285-6253de4e90a7c000a8f6",
+              "file": "performance/load-testing.spec.js",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "Handles rate limiting gracefully",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "performance-tests",
+                  "projectName": "performance-tests",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 498,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Request 2 hit rate limit\n"
+                        },
+                        {
+                          "text": "Request 3 hit rate limit\n"
+                        },
+                        {
+                          "text": "Request 4 hit rate limit\n"
+                        },
+                        {
+                          "text": "Request 6 hit rate limit\n"
+                        },
+                        {
+                          "text": "Request 7 hit rate limit\n"
+                        },
+                        {
+                          "text": "Request 8 hit rate limit\n"
+                        },
+                        {
+                          "text": "Request 10 hit rate limit\n"
+                        },
+                        {
+                          "text": "Successful requests: 3\n"
+                        },
+                        {
+                          "text": "Rate limited requests: 7\n"
+                        },
+                        {
+                          "text": "Rate limiting detected - this is normal behavior\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-15T22:30:02.155Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7db914e49a54fa3e285-c4d997292ca1605c4637",
+              "file": "performance/load-testing.spec.js",
+              "line": 172,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2025-09-15T22:29:48.121Z",
+    "duration": 14561.993999999948,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

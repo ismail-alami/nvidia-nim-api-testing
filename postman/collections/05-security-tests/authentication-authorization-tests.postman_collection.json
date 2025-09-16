@@ -30,8 +30,8 @@
               "",
               "pm.test('Response contains expected data', function () {",
               "    const responseData = pm.response.json();",
-              "    pm.expect(responseData).to.have.property('data');",
-              "    pm.expect(responseData.data).to.be.an('array');",
+              "    pm.expect(responseData).to.have.property('choices');",
+              "    pm.expect(responseData.choices).to.be.an('array');",
               "});",
               "",
               "pm.test('No sensitive data in response headers', function () {",
@@ -48,8 +48,13 @@
         }
       ],
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
           {
             "key": "Authorization",
             "value": "Bearer {{test_api_key}}",
@@ -57,9 +62,18 @@
           }
         ],
         "url": {
-          "raw": "{{base_url}}/models",
+          "raw": "{{base_url}}/chat/completions",
           "host": ["{{base_url}}"],
-          "path": ["models"]
+          "path": ["chat", "completions"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n  \"max_tokens\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       }
     },
@@ -86,9 +100,8 @@
               "",
               "pm.test('Error response has proper structure', function () {",
               "    const responseData = pm.response.json();",
-              "    pm.expect(responseData).to.have.property('error');",
-              "    pm.expect(responseData.error).to.have.property('type');",
-              "    pm.expect(responseData.error.type).to.equal('invalid_request_error');",
+              "    pm.expect(responseData).to.have.property('detail');",
+              "    pm.expect(responseData.detail).to.be.a('string');",
               "});",
               "",
               "pm.test('No sensitive information in error response', function () {",
@@ -110,8 +123,13 @@
         }
       ],
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
           {
             "key": "Authorization",
             "value": "Bearer {{invalid_api_key}}",
@@ -119,9 +137,18 @@
           }
         ],
         "url": {
-          "raw": "{{base_url}}/models",
+          "raw": "{{base_url}}/chat/completions",
           "host": ["{{base_url}}"],
-          "path": ["models"]
+          "path": ["chat", "completions"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n  \"max_tokens\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       }
     },
@@ -147,12 +174,27 @@
         }
       ],
       "request": {
-        "method": "GET",
-        "header": [],
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
         "url": {
-          "raw": "{{base_url}}/models",
+          "raw": "{{base_url}}/chat/completions",
           "host": ["{{base_url}}"],
-          "path": ["models"]
+          "path": ["chat", "completions"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n  \"max_tokens\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       }
     },
@@ -198,8 +240,13 @@
         }
       ],
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
           {
             "key": "Authorization",
             "value": "{{malformed_auth_header}}",
@@ -207,9 +254,18 @@
           }
         ],
         "url": {
-          "raw": "{{base_url}}/models",
+          "raw": "{{base_url}}/chat/completions",
           "host": ["{{base_url}}"],
-          "path": ["models"]
+          "path": ["chat", "completions"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n  \"max_tokens\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       }
     },
@@ -262,8 +318,13 @@
         }
       ],
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
           {
             "key": "Authorization",
             "value": "Bearer {{malicious_api_key}}",
@@ -271,9 +332,18 @@
           }
         ],
         "url": {
-          "raw": "{{base_url}}/models",
+          "raw": "{{base_url}}/chat/completions",
           "host": ["{{base_url}}"],
-          "path": ["models"]
+          "path": ["chat", "completions"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n  \"max_tokens\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       }
     },
@@ -327,8 +397,13 @@
         }
       ],
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
           {
             "key": "Authorization",
             "value": "Bearer {{api_key}}",
@@ -336,9 +411,18 @@
           }
         ],
         "url": {
-          "raw": "{{base_url}}/models",
+          "raw": "{{base_url}}/chat/completions",
           "host": ["{{base_url}}"],
-          "path": ["models"]
+          "path": ["chat", "completions"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n  \"max_tokens\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       }
     },
@@ -382,8 +466,13 @@
         }
       ],
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
           {
             "key": "Authorization",
             "value": "Bearer {{api_key}}",
@@ -391,9 +480,18 @@
           }
         ],
         "url": {
-          "raw": "{{base_url}}/models",
+          "raw": "{{base_url}}/chat/completions",
           "host": ["{{base_url}}"],
-          "path": ["models"]
+          "path": ["chat", "completions"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{test_model_id}}\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n  \"max_tokens\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       }
     }

@@ -4,14 +4,15 @@
   "description": "Testing framework for NVIDIA NIM API endpoints - started as a weekend experiment",
   "main": "index.js",
   "scripts": {
+    "test": "npm run test:smoke",
     "test:smoke": "newman run postman/collections/01-smoke-tests/smoke-tests.postman_collection.json -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/smoke-tests.html",
-    "test:functional": "newman run postman/collections/02-functional-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/functional-tests.html",
-    "test:negative": "newman run postman/collections/03-negative-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/negative-tests.html",
-    "test:performance": "newman run postman/collections/04-performance-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/performance-tests.html",
-    "test:security": "newman run postman/collections/05-security-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/security-tests.html",
-    "test:contract": "newman run postman/collections/06-contract-tests/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/contract-tests.html",
+    "test:functional": "newman run postman/collections/02-functional-tests/chat-completions-happy-path.postman_collection.json -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/functional-tests.html",
+    "test:negative": "newman run postman/collections/03-negative-tests/invalid-inputs.postman_collection.json -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/negative-tests.html",
+    "test:performance": "newman run postman/collections/04-performance-tests/load-testing.postman_collection.json -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/performance-tests.html",
+    "test:security": "newman run postman/collections/05-security-tests/authentication-authorization-tests.postman_collection.json -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/security-tests.html",
+    "test:contract": "newman run postman/collections/06-contract-tests/api-contract-validation.postman_collection.json -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/contract-tests.html",
     "test:data-driven": "newman run postman/collections/06-data-driven-tests/csv-driven-tests.postman_collection.json -e postman/environments/dev.postman_environment.json -d test-data/csv/chat-completions-test-data.csv --reporters cli,html --reporter-html-export reports/html/data-driven-tests.html",
-    "test:all": "newman run postman/collections/ -e postman/environments/dev.postman_environment.json --reporters cli,html --reporter-html-export reports/html/all-tests.html",
+    "test:all": "npm run test:smoke && npm run test:functional && npm run test:negative && npm run test:performance && npm run test:security && npm run test:contract && npm run test:data-driven",
     "test:parallel": "node scripts/parallel-test-runner.js",
     "test:ci": "newman run postman/collections/ -e postman/environments/dev.postman_environment.json --reporters cli,junit --reporter-junit-export reports/junit/results.xml",
     "test:staging": "newman run postman/collections/ -e postman/environments/staging.postman_environment.json --reporters cli,html --reporter-html-export reports/html/staging-tests.html",
@@ -24,7 +25,15 @@
     "report:generate": "node scripts/test-report-generator.js",
     "report:trends": "node scripts/test-report-generator.js && echo 'Trend analysis completed'",
     "validate:environment": "node scripts/parallel-test-runner.js --validate-only",
-    "cleanup": "node scripts/test-data-manager.js --cleanup-only"
+    "cleanup": "node scripts/test-data-manager.js --cleanup-only",
+    "playwright:install": "npx playwright install",
+    "playwright:test": "npx playwright test",
+    "playwright:test:smoke": "npx playwright test --project=smoke-tests",
+    "playwright:test:functional": "npx playwright test --project=functional-tests",
+    "playwright:test:performance": "npx playwright test --project=performance-tests",
+    "playwright:test:api": "npx playwright test --project=api-tests",
+    "playwright:test:headed": "npx playwright test --headed",
+    "playwright:report": "npx playwright show-report"
   },
   "keywords": [
     "api-testing",
@@ -38,6 +47,8 @@
   "author": "Ismail Alami",
   "license": "MIT",
   "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "dotenv": "^17.2.2",
     "newman": "^6.0.0",
     "newman-reporter-html": "^1.0.5"
   },

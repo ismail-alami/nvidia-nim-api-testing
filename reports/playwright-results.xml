@@ -1,0 +1,140 @@
+<testsuites id="" name="" tests="15" failures="1" skipped="0" errors="0" time="14.561993999999947">
+<testsuite name="api\chat-completions.spec.js" timestamp="2025-09-15T22:29:48.888Z" hostname="api-tests" tests="6" failures="0" skipped="0" time="2.343" errors="0">
+<testcase name="NVIDIA NIM API - Chat Completions › Basic chat completion works" classname="api\chat-completions.spec.js" time="0.59">
+<system-out>
+<![CDATA[Response: The answer to 2 + 2 is 4.
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Chat Completions › System prompt is respected" classname="api\chat-completions.spec.js" time="0.821">
+<system-out>
+<![CDATA[System prompt response: To find the product of 5 and 7, we simply multiply the two numbers together.
+
+Step 1: 5 * 7 = ?
+
+Step 2: Multiply 5 by 7: 5 * 7 = 35
+
+Therefore, 5 * 7 = 35.
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Chat Completions › Multi-turn conversation maintains context" classname="api\chat-completions.spec.js" time="0.367">
+<system-out>
+<![CDATA[✅ Context preserved
+Context test response: Your name is John.
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Chat Completions › Temperature setting affects response creativity" classname="api\chat-completions.spec.js" time="0.421">
+<system-out>
+<![CDATA[Low temperature response: The answer to 2 + 2 is 4.
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Chat Completions › Handles invalid model gracefully" classname="api\chat-completions.spec.js" time="0.071">
+<system-out>
+<![CDATA[Error response: 404 page not found
+
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Chat Completions › Handles missing API key" classname="api\chat-completions.spec.js" time="0.073">
+<system-out>
+<![CDATA[Auth error response: Authentication failed
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="smoke\api-health.spec.js" timestamp="2025-09-15T22:29:48.888Z" hostname="smoke-tests" tests="5" failures="0" skipped="0" time="0.515" errors="0">
+<testcase name="NVIDIA NIM API - Smoke Tests › API is accessible and returns models" classname="smoke\api-health.spec.js" time="0.225">
+<system-out>
+<![CDATA[Found 160 models
+First model: 01-ai/yi-large
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Smoke Tests › Response time is acceptable" classname="smoke\api-health.spec.js" time="0.075">
+<system-out>
+<![CDATA[Response time: 66ms
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Smoke Tests › Response has correct content type" classname="smoke\api-health.spec.js" time="0.073">
+</testcase>
+<testcase name="NVIDIA NIM API - Smoke Tests › Authentication works with valid key" classname="smoke\api-health.spec.js" time="0.07">
+</testcase>
+<testcase name="NVIDIA NIM API - Smoke Tests › Authentication fails with invalid key" classname="smoke\api-health.spec.js" time="0.072">
+<system-out>
+<![CDATA[Auth error: Authentication failed
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="performance\load-testing.spec.js" timestamp="2025-09-15T22:29:48.888Z" hostname="performance-tests" tests="4" failures="1" skipped="0" time="7.72" errors="0">
+<testcase name="NVIDIA NIM API - Performance Tests › Handles concurrent requests" classname="performance\load-testing.spec.js" time="0.656">
+<failure message="load-testing.spec.js:21:3 Handles concurrent requests" type="FAILURE">
+<![CDATA[  [performance-tests] › performance\load-testing.spec.js:21:3 › NVIDIA NIM API - Performance Tests › Handles concurrent requests 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 429
+
+      54 |     // Check all requests succeeded
+      55 |     responses.forEach((response, index) => {
+    > 56 |       expect(response.status()).toBe(200);
+         |                                 ^
+      57 |       console.log(
+      58 |         `Request ${index + 1} completed with status ${response.status()}`
+      59 |       );
+        at forEach (C:\work\nvidia-nim-api-testing\tests\performance\load-testing.spec.js:56:33)
+        at C:\work\nvidia-nim-api-testing\tests\performance\load-testing.spec.js:55:15
+]]>
+</failure>
+<system-out>
+<![CDATA[Request 1 completed with status 200
+Request 2 completed with status 200
+Request 3 completed with status 200
+Request 4 completed with status 200
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Performance Tests › Handles large payload" classname="performance\load-testing.spec.js" time="1.308">
+<system-out>
+<![CDATA[Large payload response time: 1289ms
+Response size: 1149 bytes
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Performance Tests › Response time varies by prompt complexity" classname="performance\load-testing.spec.js" time="5.258">
+<system-out>
+<![CDATA["Hi..." took 390ms
+"What is 2+2?..." took 409ms
+"Write a Python function to rev..." took 716ms
+"Explain quantum computing in d..." took 708ms
+
+Performance Summary:
+Hi...: 390ms
+What is 2+2?...: 409ms
+Write a Python function to rev...: 716ms
+Explain quantum computing in d...: 708ms
+]]>
+</system-out>
+</testcase>
+<testcase name="NVIDIA NIM API - Performance Tests › Handles rate limiting gracefully" classname="performance\load-testing.spec.js" time="0.498">
+<system-out>
+<![CDATA[Request 2 hit rate limit
+Request 3 hit rate limit
+Request 4 hit rate limit
+Request 6 hit rate limit
+Request 7 hit rate limit
+Request 8 hit rate limit
+Request 10 hit rate limit
+Successful requests: 3
+Rate limited requests: 7
+Rate limiting detected - this is normal behavior
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

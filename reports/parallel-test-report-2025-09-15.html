@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parallel Test Execution Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .summary { background: #f5f5f5; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .suite { margin-bottom: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        .suite-header { background: #e9e9e9; padding: 10px; font-weight: bold; }
+        .suite-content { padding: 10px; }
+        .test { margin-bottom: 10px; padding: 10px; border-left: 4px solid #ccc; }
+        .test.passed { border-left-color: #4CAF50; }
+        .test.failed { border-left-color: #f44336; }
+        .test.error { border-left-color: #ff9800; }
+        .status { font-weight: bold; }
+        .passed { color: #4CAF50; }
+        .failed { color: #f44336; }
+        .error { color: #ff9800; }
+    </style>
+</head>
+<body>
+    <h1>Parallel Test Execution Report</h1>
+    
+    <div class="summary">
+        <h2>Summary</h2>
+        <p><strong>Total Tests:</strong> 14</p>
+        <p><strong>Passed:</strong> <span class="passed">0</span></p>
+        <p><strong>Failed:</strong> <span class="failed">0</span></p>
+        <p><strong>Errors:</strong> <span class="error">14</span></p>
+        <p><strong>Success Rate:</strong> 0.00%</p>
+        <p><strong>Total Duration:</strong> 4.73s</p>
+        <p><strong>Average Duration:</strong> 5.21ms</p>
+    </div>
+
+    <h2>Test Suites</h2>
+    
+        <div class="suite">
+            <div class="suite-header">
+                smoke-tests (0/1 passed)
+            </div>
+            <div class="suite-content">
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> smoke-tests-smoke-tests.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 10ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+            </div>
+        </div>
+    
+        <div class="suite">
+            <div class="suite-header">
+                functional-tests (0/3 passed)
+            </div>
+            <div class="suite-content">
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> functional-tests-chat-completions-happy-path.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 7ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> functional-tests-multi-turn-conversations.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 5ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> functional-tests-temperature-variations.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 4ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+            </div>
+        </div>
+    
+        <div class="suite">
+            <div class="suite-header">
+                negative-tests (0/2 passed)
+            </div>
+            <div class="suite-content">
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> negative-tests-edge-cases.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 8ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> negative-tests-invalid-inputs.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 6ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+            </div>
+        </div>
+    
+        <div class="suite">
+            <div class="suite-header">
+                performance-tests (0/3 passed)
+            </div>
+            <div class="suite-content">
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> performance-tests-concurrent-load-testing.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 4ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> performance-tests-large-request-handling.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 3ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> performance-tests-load-testing.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 8ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+            </div>
+        </div>
+    
+        <div class="suite">
+            <div class="suite-header">
+                security-tests (0/3 passed)
+            </div>
+            <div class="suite-content">
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> security-tests-authentication-authorization-tests.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 6ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> security-tests-input-sanitization-tests.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 4ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> security-tests-security-vulnerability-tests.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 2ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+            </div>
+        </div>
+    
+        <div class="suite">
+            <div class="suite-header">
+                contract-tests (0/1 passed)
+            </div>
+            <div class="suite-content">
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> contract-tests-api-contract-validation.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 4ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+            </div>
+        </div>
+    
+        <div class="suite">
+            <div class="suite-header">
+                data-driven-tests (0/1 passed)
+            </div>
+            <div class="suite-content">
+                
+                    <div class="test error">
+                        <div class="status error">ERROR</div>
+                        <div><strong>ID:</strong> data-driven-tests-csv-driven-tests.postman_collection.json</div>
+                        <div><strong>Duration:</strong> 2ms</div>
+                        <div><strong>Error:</strong> spawn newman ENOENT</div>
+                        
+                    </div>
+                
+            </div>
+        </div>
+    
+</body>
+</html>

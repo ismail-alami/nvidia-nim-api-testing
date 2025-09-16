@@ -1,5 +1,6 @@
 /**
- * This utility file provides robust error handling, retry logic, and resilience patterns
+ * Error handling utilities for NVIDIA NIM API testing
+ * Handles common API issues I've encountered during testing
  */
 
 // Global retry configuration

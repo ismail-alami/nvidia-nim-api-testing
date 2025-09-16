@@ -11,7 +11,7 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
-      "actualWorkers": 1
+      "actualWorkers": 6
     },
     "preserveOutput": "always",
     "reporter": [
@@ -45,7 +45,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 1
+          "actualWorkers": 6
         },
         "id": "api-tests",
         "name": "api-tests",
@@ -61,7 +61,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 1
+          "actualWorkers": 6
         },
         "id": "smoke-tests",
         "name": "smoke-tests",
@@ -77,23 +77,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 1
-        },
-        "id": "functional-tests",
-        "name": "functional-tests",
-        "testDir": "C:/work/nvidia-nim-api-testing/tests",
-        "testIgnore": [],
-        "testMatch": [
-          "**/functional/**/*.spec.js"
-        ],
-        "timeout": 30000
-      },
-      {
-        "outputDir": "C:/work/nvidia-nim-api-testing/test-results",
-        "repeatEach": 1,
-        "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
+          "actualWorkers": 6
         },
         "id": "performance-tests",
         "name": "performance-tests",
@@ -103,29 +87,13 @@
           "**/performance/**/*.spec.js"
         ],
         "timeout": 30000
-      },
-      {
-        "outputDir": "C:/work/nvidia-nim-api-testing/test-results",
-        "repeatEach": 1,
-        "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
-        "id": "security-tests",
-        "name": "security-tests",
-        "testDir": "C:/work/nvidia-nim-api-testing/tests",
-        "testIgnore": [],
-        "testMatch": [
-          "**/security/**/*.spec.js"
-        ],
-        "timeout": 30000
       }
     ],
     "shard": null,
     "updateSnapshots": "missing",
-    "updateSourceMethod": "3way",
+    "updateSourceMethod": "patch",
     "version": "1.55.0",
-    "workers": 1,
+    "workers": 6,
     "webServer": null
   },
   "suites": [
@@ -155,10 +123,10 @@
                   "projectName": "api-tests",
                   "results": [
                     {
-                      "workerIndex": 10,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 590,
+                      "duration": 708,
                       "errors": [],
                       "stdout": [
                         {
@@ -167,7 +135,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:49.635Z",
+                      "startTime": "2025-09-16T10:50:02.972Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -193,19 +161,19 @@
                   "projectName": "api-tests",
                   "results": [
                     {
-                      "workerIndex": 10,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 821,
+                      "duration": 1399,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "System prompt response: To find the product of 5 and 7, we simply multiply the two numbers together.\n\nStep 1: 5 * 7 = ?\n\nStep 2: Multiply 5 by 7: 5 * 7 = 35\n\nTherefore, 5 * 7 = 35.\n"
+                          "text": "System prompt response: To find the product of 5 and 7, we need to multiply these two numbers.\n\nStep 1: Multiply 5 by 7.\n5 * 7 = 5 + 5 + 5 + 5 + 5 + 5 + 5 (since multiplication is just repeated addition)\n= 35\n\nTherefore, 5 * 7 = 35.\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:50.249Z",
+                      "startTime": "2025-09-16T10:50:02.979Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -231,10 +199,10 @@
                   "projectName": "api-tests",
                   "results": [
                     {
-                      "workerIndex": 10,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 367,
+                      "duration": 594,
                       "errors": [],
                       "stdout": [
                         {
@@ -246,7 +214,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:51.086Z",
+                      "startTime": "2025-09-16T10:50:02.964Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -272,10 +240,10 @@
                   "projectName": "api-tests",
                   "results": [
                     {
-                      "workerIndex": 10,
-                      "parallelIndex": 0,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 421,
+                      "duration": 677,
                       "errors": [],
                       "stdout": [
                         {
@@ -284,7 +252,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:51.468Z",
+                      "startTime": "2025-09-16T10:50:03.003Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -310,10 +278,10 @@
                   "projectName": "api-tests",
                   "results": [
                     {
-                      "workerIndex": 10,
-                      "parallelIndex": 0,
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
                       "status": "passed",
-                      "duration": 71,
+                      "duration": 224,
                       "errors": [],
                       "stdout": [
                         {
@@ -322,7 +290,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:51.902Z",
+                      "startTime": "2025-09-16T10:50:03.001Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -348,10 +316,10 @@
                   "projectName": "api-tests",
                   "results": [
                     {
-                      "workerIndex": 10,
-                      "parallelIndex": 0,
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
                       "status": "passed",
-                      "duration": 73,
+                      "duration": 227,
                       "errors": [],
                       "stdout": [
                         {
@@ -360,7 +328,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:51.983Z",
+                      "startTime": "2025-09-16T10:50:02.991Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -403,10 +371,10 @@
                   "projectName": "smoke-tests",
                   "results": [
                     {
-                      "workerIndex": 11,
-                      "parallelIndex": 0,
+                      "workerIndex": 6,
+                      "parallelIndex": 5,
                       "status": "passed",
-                      "duration": 225,
+                      "duration": 224,
                       "errors": [],
                       "stdout": [
                         {
@@ -418,7 +386,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:52.762Z",
+                      "startTime": "2025-09-16T10:50:03.972Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -444,19 +412,19 @@
                   "projectName": "smoke-tests",
                   "results": [
                     {
-                      "workerIndex": 11,
-                      "parallelIndex": 0,
+                      "workerIndex": 7,
+                      "parallelIndex": 4,
                       "status": "passed",
-                      "duration": 75,
+                      "duration": 211,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "Response time: 66ms\n"
+                          "text": "Response time: 188ms\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:53.011Z",
+                      "startTime": "2025-09-16T10:50:03.964Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -482,15 +450,15 @@
                   "projectName": "smoke-tests",
                   "results": [
                     {
-                      "workerIndex": 11,
-                      "parallelIndex": 0,
+                      "workerIndex": 8,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 73,
+                      "duration": 264,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:53.101Z",
+                      "startTime": "2025-09-16T10:50:04.352Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -516,15 +484,15 @@
                   "projectName": "smoke-tests",
                   "results": [
                     {
-                      "workerIndex": 11,
-                      "parallelIndex": 0,
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 70,
+                      "duration": 239,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:53.185Z",
+                      "startTime": "2025-09-16T10:50:04.524Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -550,10 +518,10 @@
                   "projectName": "smoke-tests",
                   "results": [
                     {
-                      "workerIndex": 11,
+                      "workerIndex": 10,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 72,
+                      "duration": 238,
                       "errors": [],
                       "stdout": [
                         {
@@ -562,7 +530,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:53.266Z",
+                      "startTime": "2025-09-16T10:50:04.525Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -605,10 +573,10 @@
                   "projectName": "performance-tests",
                   "results": [
                     {
-                      "workerIndex": 12,
-                      "parallelIndex": 0,
+                      "workerIndex": 11,
+                      "parallelIndex": 4,
                       "status": "failed",
-                      "duration": 656,
+                      "duration": 690,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at forEach (C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js:56:33)\n    at C:\\work\\nvidia-nim-api-testing\\tests\\performance\\load-testing.spec.js:55:15",
@@ -635,17 +603,11 @@
                         },
                         {
                           "text": "Request 2 completed with status 200\n"
-                        },
-                        {
-                          "text": "Request 3 completed with status 200\n"
-                        },
-                        {
-                          "text": "Request 4 completed with status 200\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:54.114Z",
+                      "startTime": "2025-09-16T10:50:05.041Z",
                       "annotations": [],
                       "attachments": [],
                       "errorLocation": {
@@ -676,22 +638,22 @@
                   "projectName": "performance-tests",
                   "results": [
                     {
-                      "workerIndex": 13,
-                      "parallelIndex": 0,
+                      "workerIndex": 12,
+                      "parallelIndex": 5,
                       "status": "passed",
-                      "duration": 1308,
+                      "duration": 1558,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "Large payload response time: 1289ms\n"
+                          "text": "Large payload response time: 1537ms\n"
                         },
                         {
-                          "text": "Response size: 1149 bytes\n"
+                          "text": "Response size: 1184 bytes\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:55.552Z",
+                      "startTime": "2025-09-16T10:50:05.066Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -718,42 +680,42 @@
                   "results": [
                     {
                       "workerIndex": 13,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 5258,
+                      "duration": 5602,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "\"Hi...\" took 390ms\n"
+                          "text": "\"Hi...\" took 524ms\n"
                         },
                         {
-                          "text": "\"What is 2+2?...\" took 409ms\n"
+                          "text": "\"What is 2+2?...\" took 367ms\n"
                         },
                         {
-                          "text": "\"Write a Python function to rev...\" took 716ms\n"
+                          "text": "\"Write a Python function to rev...\" took 842ms\n"
                         },
                         {
-                          "text": "\"Explain quantum computing in d...\" took 708ms\n"
+                          "text": "\"Explain quantum computing in d...\" took 836ms\n"
                         },
                         {
                           "text": "\nPerformance Summary:\n"
                         },
                         {
-                          "text": "Hi...: 390ms\n"
+                          "text": "Hi...: 524ms\n"
                         },
                         {
-                          "text": "What is 2+2?...: 409ms\n"
+                          "text": "What is 2+2?...: 367ms\n"
                         },
                         {
-                          "text": "Write a Python function to rev...: 716ms\n"
+                          "text": "Write a Python function to rev...: 842ms\n"
                         },
                         {
-                          "text": "Explain quantum computing in d...: 708ms\n"
+                          "text": "Explain quantum computing in d...: 836ms\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:29:56.882Z",
+                      "startTime": "2025-09-16T10:50:05.245Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -779,20 +741,23 @@
                   "projectName": "performance-tests",
                   "results": [
                     {
-                      "workerIndex": 13,
-                      "parallelIndex": 0,
+                      "workerIndex": 14,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 498,
+                      "duration": 601,
                       "errors": [],
                       "stdout": [
+                        {
+                          "text": "Request 1 hit rate limit\n"
+                        },
                         {
                           "text": "Request 2 hit rate limit\n"
                         },
                         {
-                          "text": "Request 3 hit rate limit\n"
+                          "text": "Request 4 hit rate limit\n"
                         },
                         {
-                          "text": "Request 4 hit rate limit\n"
+                          "text": "Request 5 hit rate limit\n"
                         },
                         {
                           "text": "Request 6 hit rate limit\n"
@@ -804,13 +769,16 @@
                           "text": "Request 8 hit rate limit\n"
                         },
                         {
+                          "text": "Request 9 hit rate limit\n"
+                        },
+                        {
                           "text": "Request 10 hit rate limit\n"
                         },
                         {
-                          "text": "Successful requests: 3\n"
+                          "text": "Successful requests: 1\n"
                         },
                         {
-                          "text": "Rate limited requests: 7\n"
+                          "text": "Rate limited requests: 9\n"
                         },
                         {
                           "text": "Rate limiting detected - this is normal behavior\n"
@@ -818,7 +786,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-15T22:30:02.155Z",
+                      "startTime": "2025-09-16T10:50:05.368Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -838,8 +806,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2025-09-15T22:29:48.121Z",
-    "duration": 14561.993999999948,
+    "startTime": "2025-09-16T10:50:02.110Z",
+    "duration": 8778.814,
     "expected": 14,
     "skipped": 0,
     "unexpected": 1,

@@ -67,9 +67,35 @@ if (!fs.existsSync(envPath)) {
   console.log("Created .env.template file");
 }
 
+// Create Postman environment from template
+const envTemplatePath = path.join(
+  __dirname,
+  "..",
+  "postman",
+  "environments",
+  "dev.postman_environment.template.json"
+);
+const envPath = path.join(
+  __dirname,
+  "..",
+  "postman",
+  "environments",
+  "dev.postman_environment.json"
+);
+
+if (!fs.existsSync(envPath)) {
+  if (fs.existsSync(envTemplatePath)) {
+    fs.copyFileSync(envTemplatePath, envPath);
+    console.log("Created Postman environment file from template");
+  }
+}
+
 console.log("\nSetup done!");
 console.log("\nNext steps:");
 console.log("1. Copy .env.template to .env and add your API keys");
-console.log("2. Run: npm install");
-console.log("3. Run: npm run test:smoke");
+console.log(
+  "2. Update postman/environments/dev.postman_environment.json with your API key"
+);
+console.log("3. Run: npm install");
+console.log("4. Run: npm run test:smoke");
 console.log("\nCheck README.md for more info");

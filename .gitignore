@@ -1,39 +1,32 @@
-# Dependencies
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# API Keys and secrets
+postman/environments/*.postman_environment.json
+
+# Node modules
 node_modules/
+
+# Test results and reports
+reports/
+test-results/
+
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# API Keys and Secrets
-**/api-keys.json
-**/secrets.json
-**/*-secret.*
-
-# Test Reports
-reports/html/*.html
-reports/json/*.json
-reports/junit/*.xml
-
-# Logs
-logs/
-*.log
-
 # Runtime data
-pids/
+pids
 *.pid
 *.seed
 *.pid.lock
 
 # Coverage directory used by tools like istanbul
 coverage/
-*.lcov
 
 # nyc test coverage
 .nyc_output
@@ -43,9 +36,6 @@ jspm_packages/
 
 # Optional npm cache directory
 .npm
-
-# Optional eslint cache
-.eslintcache
 
 # Optional REPL history
 .node_repl_history
@@ -84,37 +74,10 @@ jspm_packages/
 # TernJS port file
 .tern-port
 
-# IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Temporary files
-tmp/
-temp/
-*.tmp
-*.temp
-
-# Backup files
-*.bak
-*.backup
-*.old
-
-# Test data with sensitive information
-test-data/sensitive/
-**/sensitive-*.csv
-**/sensitive-*.json
-
-# Newman collection runner cache
-.newman/
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/

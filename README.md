@@ -66,8 +66,9 @@ nvidia-nim-api-testing/
    ```
 
 3. **Configure your API keys**
-   - Copy `.env.template` to `.env`
-   - Add your actual NVIDIA API keys
+   - Copy `.env.template` to `.env` and add your NVIDIA API key
+   - Copy `postman/environments/dev.postman_environment.template.json` to `postman/environments/dev.postman_environment.json`
+   - Replace `YOUR_API_KEY_HERE` with your actual NVIDIA API key in the environment file
 
 ### Running Tests
 
@@ -277,7 +278,7 @@ If you want to add something:
 
 MIT License - feel free to use this for your own projects.
 
-## Lessons Learned (The Real Stuff)
+## Lessons Learned
 
 After spending way too much time testing this API, here are the actual issues I ran into and what I learned:
 
@@ -306,6 +307,16 @@ After spending way too much time testing this API, here are the actual issues I 
 2. **Test Edge Cases Earlier**: I spent too much time on happy paths before testing the weird stuff that actually breaks.
 
 3. **Document API Limits**: I should have written down the undocumented limits I discovered instead of just working around them.
+
+## Security
+
+**Important**: Never commit API keys to version control!
+
+- The `.env` file and `postman/environments/dev.postman_environment.json` are in `.gitignore`
+- Use the template files as a starting point:
+  - `postman/environments/dev.postman_environment.template.json`
+- Replace `YOUR_API_KEY_HERE` with your actual API key in the environment file
+- The API key is stored in the `nvidia_api_key_dev` variable and referenced by `{{nvidia_api_key_dev}}`
 
 ## Support
 
